@@ -4,7 +4,7 @@ Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, li
 
 ## Archivos del proyecto
 - `index.html` — **Catálogo público para clientas** (100% limpio sin botones técnicos, grilla de 2 columnas en celular, Opción B transparente con precio oficial SHEGLAM + desglose, selector de tonos y carrito conectado a WhatsApp `+58 412-6289001`).
-- `admin.html` — **App Privada de Administración** (diseñada para usar con una sola mano en el celular con barra inferior fija de 4 pestañas: *Inicio, Productos, Tienda y Publicar*; protegida con PIN inicial **`2026`**).
+- `admin.html` — **App Privada de Administración** (diseñada para usar con una sola mano en el celular con barra inferior fija de 4 pestañas: *Inicio, Productos, Tienda y Publicar*; protegida con contraseña cifrada en SHA-256 editable desde el panel).
 - `plan-de-negocio.html` — **Plan de Negocio paso a paso** (calculadora de precios, proyecciones, guiones de WhatsApp y checklist interactivo de 90 días).
 - `data/productos.js` — **Base de datos editable** con configuración de tienda y los 10 productos iniciales reales de SHEGLAM.
 - `img/` — **Fotos reales de los productos** en formato `.webp` ligero almacenadas localmente.
@@ -21,7 +21,7 @@ Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, li
 ---
 
 ## Cómo gestionar y publicar cambios desde tu celular (`admin.html`)
-1. Abre `admin.html` en el navegador del celular e ingresa el PIN **`2026`** *(puedes cambiarlo en la pestaña **Tienda**)*.
+1. Abre `admin.html` en el navegador del celular e ingresa tu contraseña privada *(puedes cambiarla cuando quieras en la pestaña **Tienda → Seguridad**)*.
 2. Toca el menú del navegador → **"Añadir a pantalla de inicio"** para tenerlo como app privada en tu teléfono.
 3. En **Productos** puedes tocar `Inmediata ↔ Encargo` en 1 clic, editar precios o tocar **`+ Nuevo`** para agregar productos subiendo la foto directo desde tu galería.
 4. En **Publicar** tienes dos formas de llevar tus cambios a todas tus clientas:

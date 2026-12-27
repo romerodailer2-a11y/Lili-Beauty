@@ -11,7 +11,7 @@ window.OSBA_CATALOG_DATA = {
     marginPct: 40,
     packCost: 0.60,
     showOriginalPrice: true,
-    adminPin: "2026"
+    adminPinHash: "5e21c7088d5bb20a554d03a0506e2d25bbcd33eaab5ef7d913aada0363bac5dc"
   },
   products: [
     {

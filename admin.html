@@ -148,18 +148,22 @@
       font-size: 13.5px;
       color: var(--ink-secondary);
     }
+    .pw-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
     .pin-input-lg {
       width: 100%;
       height: 50px;
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 20px;
-      letter-spacing: 0.35em;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      letter-spacing: 0.08em;
+      padding: 0 46px;
       border-radius: 14px;
       border: 1px solid var(--border-strong);
       background: var(--surface-muted);
       color: var(--ink);
-      margin-bottom: 12px;
     }
     .pin-input-lg:focus {
       outline: none;
@@ -167,6 +171,22 @@
       background: #FFFFFF;
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .pw-toggle:hover { color: var(--ink); background: var(--bg-subtle); }
     .lock-links {
       margin-top: 16px;
       padding-top: 14px;
@@ -858,13 +878,17 @@
       <div class="lock-mark" id="lockMark" aria-hidden="true">O</div>
       <span class="mono-label">Panel Privado · Gestión Móvil</span>
       <h1 id="lockTitle">Osba Beauty Admin</h1>
-      <p>Ingresa tu PIN para administrar productos, precios, WhatsApp y publicar en GitHub Pages.</p>
+      <p>Ingresa tu contraseña para administrar productos, precios, WhatsApp y publicar en GitHub Pages.</p>
       <form id="pinForm">
-        <label for="pinInput" class="mono-label" style="display:block;text-align:left;margin-bottom:6px;">PIN de acceso</label>
-        <input type="password" id="pinInput" class="pin-input-lg" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+        <label for="pinInput" class="mono-label" style="display:block;text-align:left;margin-bottom:6px;">Contraseña de acceso</label>
+        <div class="pw-wrap">
+          <input type="password" id="pinInput" class="pin-input-lg" placeholder="Tu contraseña" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" id="toggleLockPw" aria-label="Mostrar u ocultar contraseña">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
         <button type="submit" class="btn btn-dark" style="width:100%;min-height:46px;font-size:14px;">Desbloquear Panel</button>
       </form>
-      <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted);">PIN por defecto: <strong>2026</strong></p>
       <div class="lock-links">
         <a href="./index.html" class="btn btn-sm">Ver Catálogo</a>
         <a href="./plan-de-negocio.html" class="btn btn-sm">Plan de Negocio</a>
@@ -984,6 +1008,73 @@
       const STORAGE_DATA_KEY = 'osba_beauty_catalog_override_v1';
       const STORAGE_GH_KEY = 'osba_beauty_gh_creds_v1'; // Local-only, NEVER exported to productos.js!
       const SESSION_AUTH_KEY = 'osba_beauty_admin_unlocked';
+      const AUTH_SALT = 'osba-beauty-auth-v1::';
+      const FALLBACK_HASH = '5e21c7088d5bb20a554d03a0506e2d25bbcd33eaab5ef7d913aada0363bac5dc';
+
+      /* Pure-JS SHA-256 (FIPS 180-4) so hashing works identically on https://, localhost, and file:// */
+      function sha256Hex(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 9 + 63) & ~63);
+        const msg = new Uint8Array(padLen);
+        msg.set(bytes);
+        msg[bytes.length] = 0x80;
+        const view = new DataView(msg.buffer);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        return H.map(x => x.toString(16).padStart(8, '0')).join('');
+      }
+
+      function hashPassword(plain) {
+        let h = sha256Hex(AUTH_SALT + String(plain));
+        for (let i = 0; i < 999; i++) {
+          h = sha256Hex(AUTH_SALT + h);
+        }
+        return h;
+      }
+
+      function verifyPassword(candidate) {
+        if (state.store.adminPinHash) {
+          return hashPassword(candidate) === state.store.adminPinHash;
+        }
+        if (state.store.adminPin) {
+          return String(candidate) === String(state.store.adminPin);
+        }
+        return hashPassword(candidate) === FALLBACK_HASH;
+      }
 
       const defaultData = JSON.parse(JSON.stringify(window.OSBA_CATALOG_DATA || {
         store: {
@@ -995,7 +1086,7 @@
           marginPct: 40,
           packCost: 0.60,
           showOriginalPrice: true,
-          adminPin: '2026'
+          adminPinHash: FALLBACK_HASH
         },
         products: []
       }));
@@ -1127,14 +1218,20 @@
         setTimeout(() => document.getElementById('pinInput').focus(), 80);
       }
 
+      document.getElementById('toggleLockPw').addEventListener('click', () => {
+        const inp = document.getElementById('pinInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        inp.focus();
+      });
+
       document.getElementById('pinForm').addEventListener('submit', e => {
         e.preventDefault();
         const entered = document.getElementById('pinInput').value.trim();
-        const expected = String(state.store.adminPin || '2026');
-        if (entered === expected) {
+        if (verifyPassword(entered)) {
+          document.getElementById('pinInput').type = 'password';
           unlockApp();
         } else {
-          showToast('PIN incorrecto (inicial: 2026)');
+          showToast('Contraseña incorrecta');
           document.getElementById('pinInput').select();
         }
       });
@@ -1443,15 +1540,9 @@
                 <div><span>Tu ganancia</span><strong style="color:var(--signal-ok);">+${fmtUSD(sample.profit)}</strong></div>
               </div>
 
-              <div class="form-row-2">
-                <div class="field">
-                  <label for="stPin">PIN de acceso Admin</label>
-                  <input type="text" id="stPin" inputmode="numeric" value="${esc(s.adminPin || '2026')}" required>
-                </div>
-                <div class="field" style="display:flex;align-items:center;gap:10px;padding-top:24px;">
-                  <input type="checkbox" id="stShowOrig" style="width:20px;height:20px;min-height:auto;accent-color:var(--accent);" ${s.showOriginalPrice ? 'checked' : ''}>
-                  <label for="stShowOrig" style="margin:0;cursor:pointer;">Mostrar precio SHEGLAM (Opción B)</label>
-                </div>
+              <div class="field" style="display:flex;align-items:center;gap:10px;">
+                <input type="checkbox" id="stShowOrig" style="width:20px;height:20px;min-height:auto;accent-color:var(--accent);" ${s.showOriginalPrice ? 'checked' : ''}>
+                <label for="stShowOrig" style="margin:0;cursor:pointer;">Mostrar precio oficial SHEGLAM (Opción B)</label>
               </div>
 
               <div style="display:grid;gap:10px;padding-top:6px;">
@@ -1460,6 +1551,31 @@
                   Probar botón de WhatsApp &nearr;
                 </a>
               </div>
+            </form>
+          </article>
+
+          <article class="card" style="margin-top:16px;">
+            <span class="mono-label">Seguridad · Acceso Privado</span>
+            <h2 style="margin:6px 0 6px;font-family:var(--font-display);font-size:21px;">Cambiar contraseña del Admin</h2>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-secondary);">
+              Tu contraseña se guarda <strong>cifrada (SHA-256)</strong>, nunca en texto visible en GitHub. Al cambiarla, publícala en la pestaña <strong>Publicar</strong> para que aplique en todos tus dispositivos.
+            </p>
+            <form id="pwChangeForm" class="form-grid">
+              <div class="field">
+                <label for="pwCurrent">Contraseña actual</label>
+                <input type="password" id="pwCurrent" placeholder="Ingresa tu contraseña actual" autocomplete="current-password" required>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="pwNew">Nueva contraseña</label>
+                  <input type="password" id="pwNew" minlength="4" placeholder="Mínimo 4 caracteres" autocomplete="new-password" required>
+                </div>
+                <div class="field">
+                  <label for="pwConfirm">Confirmar nueva contraseña</label>
+                  <input type="password" id="pwConfirm" minlength="4" placeholder="Repite la nueva contraseña" autocomplete="new-password" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width:100%;min-height:44px;font-size:14px;">Actualizar contraseña</button>
             </form>
           </article>
         `;
@@ -1486,11 +1602,34 @@
           state.store.batchNotice = document.getElementById('stNotice').value.trim();
           state.store.marginPct = Number(document.getElementById('stMargin').value) || 40;
           state.store.packCost = Number(document.getElementById('stPack').value) || 0.6;
-          state.store.adminPin = document.getElementById('stPin').value.trim() || '2026';
           state.store.showOriginalPrice = document.getElementById('stShowOrig').checked;
           saveState();
           document.getElementById('testWaLink').href = `https://api.whatsapp.com/send?phone=${state.store.whatsapp}`;
           showToast('Tienda actualizada — recuerda publicar en GitHub');
+        });
+
+        document.getElementById('pwChangeForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const cur = document.getElementById('pwCurrent').value.trim();
+          const nw = document.getElementById('pwNew').value.trim();
+          const conf = document.getElementById('pwConfirm').value.trim();
+          if (!verifyPassword(cur)) {
+            showToast('La contraseña actual es incorrecta');
+            return;
+          }
+          if (nw.length < 4) {
+            showToast('La nueva contraseña debe tener mínimo 4 caracteres');
+            return;
+          }
+          if (nw !== conf) {
+            showToast('Las contraseñas nuevas no coinciden');
+            return;
+          }
+          state.store.adminPinHash = hashPassword(nw);
+          delete state.store.adminPin;
+          saveState();
+          document.getElementById('pwChangeForm').reset();
+          showToast('Contraseña cifrada actualizada — publícala en GitHub');
         });
       }
 
