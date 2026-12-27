@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Guía Paso a Paso · Lili Beauty (Catálogo + Panel Admin)</title>
+  <meta name="description" content="Guía visual fácil y detallada con capturas reales de todas las funciones del Catálogo y el Panel Admin móvil de Lili Beauty.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8FC;
+      --bg-subtle: #F2ECF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F9F6FD;
+      --ink: #111113;
+      --ink-secondary: #474452;
+      --ink-muted: #625D6E;
+      --border: rgba(17, 17, 19, 0.09);
+      --border-strong: rgba(17, 17, 19, 0.18);
+      --accent: #C2186A;
+      --accent-hover: #A31358;
+      --accent-soft: rgba(194, 24, 106, 0.08);
+      --lilac: #7E3AF2;
+      --lilac-soft: rgba(126, 58, 242, 0.09);
+      --signal-ok: #15803D;
+      --signal-warn: #B45309;
+      --shadow-xs: 0 1px 2px rgba(17, 17, 19, 0.04);
+      --shadow-sm: 0 6px 20px rgba(17, 17, 19, 0.05), 0 1px 3px rgba(17, 17, 19, 0.03);
+      --shadow-lg: 0 24px 52px rgba(17, 17, 19, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+    button, a { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Top Reading Progress Bar */
+    .progress-bar-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 248, 252, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .brand-name { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.15; }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover { background: rgba(17, 17, 19, 0.04); color: var(--ink); }
+    .nav-link.is-active { background: var(--lilac-soft); color: var(--lilac); font-weight: 600; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(17, 17, 19, 0.32); }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #27272A; border-color: #27272A; color: #FFFFFF; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+    .btn-sm { font-size: 12px; padding: 6px 12px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .dot-lilac { background: var(--lilac); }
+    .dot-ok { background: var(--signal-ok); }
+    .dot-warn { background: var(--signal-warn); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 52px 0 42px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 45% 55% at 88% 15%, rgba(126, 58, 242, 0.08), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 12% 15%, rgba(194, 24, 106, 0.07), transparent 70%),
+        linear-gradient(to right, rgba(17, 17, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 19, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 15%, #000 35%, transparent 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+    }
+    .hero h1 {
+      margin: 18px 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.3vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .hero-lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    /* Overview 3-Page Map */
+    .overview-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-dark {
+      background: #111113;
+      border-color: #111113;
+      color: #FFFFFF;
+    }
+    .card-dark .mono-label { color: #A1A1AA; }
+    .card-dark p { color: #D4D4D8; }
+    .card-title { margin: 8px 0 6px; font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+    .card-text { margin: 0; font-size: 13.8px; color: var(--ink-secondary); }
+    .link-mono {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* Part Header Band */
+    .part-header {
+      padding: 48px 0 10px;
+    }
+    .part-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .part-title {
+      margin: 12px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .part-sub {
+      margin: 0;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Visual Guide Chapter Card (Screenshot + Plain Explanation) */
+    .chapter {
+      padding: 24px 0;
+      scroll-margin-top: 84px;
+    }
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .chapter-card.is-reversed {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .chapter-card.is-reversed .phone-col {
+      order: 2;
+    }
+
+    /* Sleek Phone Frame for Real App Screenshots */
+    .phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 292px;
+      background: #111113;
+      border-radius: 30px;
+      padding: 9px;
+      box-shadow: 0 18px 40px rgba(17, 17, 19, 0.14), 0 2px 6px rgba(17, 17, 19, 0.08);
+      cursor: zoom-in;
+      border: 1px solid rgba(17, 17, 19, 0.18);
+      transition: transform 0.25s var(--ease-out);
+    }
+    .phone-frame:hover { transform: translateY(-3px); }
+    .phone-screen {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      background: #FAF8FC;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .zoom-hint:hover { color: var(--accent); }
+
+    /* Step Content Column */
+    .chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .chapter-heading {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .chapter-intro {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Numbered Feature Breakdown List */
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+    .feature-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .feature-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .feature-num.is-rose { background: var(--accent); }
+    .feature-num.is-lilac { background: var(--lilac); }
+    .feature-body { font-size: 13.8px; color: var(--ink-secondary); line-height: 1.55; }
+    .feature-body strong { color: var(--ink); }
+
+    .tip-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--lilac-soft);
+      border: 1px solid rgba(126, 58, 242, 0.18);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .tip-box strong { color: var(--ink); }
+
+    /* Install App Banner */
+    .install-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* FAQ Accordion */
+    .faq-section {
+      padding: 40px 0 64px;
+      scroll-margin-top: 84px;
+    }
+    .accordion { display: grid; gap: 10px; margin-top: 20px; }
+    .acc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .acc-item.is-open { border-color: var(--border-strong); }
+    .acc-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 17px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .acc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      transition: transform 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+    .acc-item.is-open .acc-chevron { transform: rotate(180deg); color: var(--accent); }
+    .acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease-out);
+    }
+    .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; }
+    .acc-body {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(17, 17, 19, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .lightbox.is-open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: min(440px, 92vw);
+      max-height: 80dvh;
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      background: #FFFFFF;
+    }
+    .lightbox-cap {
+      color: #F4F0FA;
+      font-size: 13.5px;
+      text-align: center;
+      max-width: 520px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive Mobile First */
+    @media (max-width: 920px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .chapter-card,
+      .chapter-card.is-reversed {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 20px 18px;
+      }
+      .chapter-card.is-reversed .phone-col { order: 0; }
+      .phone-frame { max-width: 268px; }
+      .install-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 8px 14px 6px; flex-wrap: wrap; gap: 8px; }
+      .brand-sub { display: none; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        padding: 6px 0 2px;
+        border-top: 1px solid var(--border);
+      }
+      .container { padding: 0 14px; }
+      .hero { padding: 30px 0 28px; }
+      .chapter { padding: 16px 0; scroll-margin-top: 104px; }
+      .faq-section { scroll-margin-top: 104px; }
+      .chapter-card { padding: 18px 15px; border-radius: 20px; }
+      .feature-item { padding: 11px 12px; }
+    }
+
+    @media print {
+      .topbar, .progress-bar-wrap, .lightbox, .zoom-hint, .btn { display: none !important; }
+      body { background: #FFFFFF; }
+      .chapter-card { box-shadow: none; break-inside: avoid; }
+      .acc-panel { grid-template-rows: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-hidden="true">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>
+          <span class="brand-name">Lili Beauty · Guía Visual</span>
+          <span class="brand-sub">Manual Fácil Paso a Paso</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Capítulos de la guía">
+        <a class="nav-link is-active" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#cap-1">1. Catálogo</a>
+        <a class="nav-link" href="#cap-2">2. Detalle</a>
+        <a class="nav-link" href="#cap-3">3. Carrito WA</a>
+        <a class="nav-link" href="#cap-4">4. Acceso Admin</a>
+        <a class="nav-link" href="#cap-5">5. Panel Inicio</a>
+        <a class="nav-link" href="#cap-6">6. Productos</a>
+        <a class="nav-link" href="#cap-7">7. Crear / Editar</a>
+        <a class="nav-link" href="#cap-8">8. Mi Tienda</a>
+        <a class="nav-link" href="#cap-9">9. Contraseña</a>
+        <a class="nav-link" href="#cap-10">10. Publicar</a>
+        <a class="nav-link" href="#dudas">Dudas</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="printBtn">PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Mapa Simple -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow"><span class="dot"></span>Manual ilustrado · Lenguaje simple</span>
+        <h1>Cómo usar tu tienda <em>Lili Beauty</em> y el Panel Admin paso a paso.</h1>
+        <p class="hero-lead">
+          Esta guía explica cada botón, número y pantalla de tu negocio con <strong>capturas reales</strong> de tu tienda. No necesitas saber de programación: todo está pensado para manejarlo con una sola mano desde el teléfono. <em>Toca cualquier imagen para verla en grande.</em>
+        </p>
+
+        <div class="overview-grid">
+          <article class="card">
+            <span class="mono-label"><span class="dot" style="margin-right:6px;"></span>1 · Para tus clientas</span>
+            <h2 class="card-title">La Tienda (Catálogo)</h2>
+            <p class="card-text">Es el link que pegas en tu perfil de Instagram, TikTok y WhatsApp. Tus clientas ven los productos, eligen tonos y te envían el pedido listo por WhatsApp.</p>
+            <a class="link-mono" href="./index.html">Abrir tienda (index.html) &rarr;</a>
+          </article>
+
+          <article class="card card-dark">
+            <span class="mono-label"><span class="dot dot-lilac" style="margin-right:6px;"></span>2 · Solo para ti</span>
+            <h2 class="card-title" style="color:#FFFFFF;">El Panel Admin</h2>
+            <p class="card-text">Tu oficina privada protegida con contraseña. Desde aquí cambias precios, subes fotos de productos nuevos, ajustas tu margen y publicas en internet.</p>
+            <a class="link-mono" href="./admin.html" style="color:#F472B6;">Abrir Admin (admin.html) &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="mono-label"><span class="dot dot-ok" style="margin-right:6px;"></span>3 · Estrategia</span>
+            <h2 class="card-title">Plan de Negocio</h2>
+            <p class="card-text">Tu guía de arranque de 90 días con calculadora de precios, guiones listos para copiar en WhatsApp Business y logística de SHEIN → Miami → MRW.</p>
+            <a class="link-mono" href="./plan-de-negocio.html">Abrir Plan de Negocio &rarr;</a>
+          </article>
+        </div>
+
+        <!-- Cómo instalar Admin como App en el celular -->
+        <div class="card" style="margin-top:18px;">
+          <span class="mono-label">Truco útil · Úsalo como una app real en tu teléfono</span>
+          <h2 class="card-title" style="margin-top:6px;">Cómo poner el Panel Admin en la pantalla de inicio de tu celular</h2>
+          <div class="install-grid">
+            <div style="padding:14px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--border);font-size:13.5px;color:var(--ink-secondary);">
+              <strong style="color:var(--ink);display:block;margin-bottom:4px;">En Android (Chrome):</strong>
+              1. Abre tu link del Admin en Chrome.<br>
+              2. Toca los <strong>3 puntitos (⋮)</strong> arriba a la derecha.<br>
+              3. Elige <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>. ¡Listo! Te aparecerá el ícono negro con la <strong>L</strong> rosa.
+            </div>
+            <div style="padding:14px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--border);font-size:13.5px;color:var(--ink-secondary);">
+              <strong style="color:var(--ink);display:block;margin-bottom:4px;">En iPhone (Safari):</strong>
+              1. Abre tu link del Admin en Safari.<br>
+              2. Toca el botón <strong>Compartir (cuadrito con flecha hacia arriba)</strong> abajo.<br>
+              3. Baja y toca <strong>"Agregar a inicio"</strong> → <strong>Agregar</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PARTE 1: EL CATÁLOGO PÚBLICO -->
+    <!-- ========================================== -->
+    <section class="part-header">
+      <div class="container">
+        <span class="part-pill">Parte 1 · Lo que ven tus clientas</span>
+        <h2 class="part-title">Recorrido del Catálogo Público</h2>
+        <p class="part-sub">Así es exactamente como una compradora navega tu tienda, entiende los precios y te manda un pedido ya ordenado a tu WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 1 -->
+    <section class="chapter" id="cap-1">
+      <div class="container">
+        <article class="chapter-card">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/01-catalogo-inicio.png" data-caption="Pantalla principal del catálogo público de Lili Beauty en celular" role="button" tabindex="0" aria-label="Ampliar imagen del catálogo público">
+              <img class="phone-screen" src="./img/guia/01-catalogo-inicio.png" alt="Captura real del catálogo público de Lili Beauty" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/01-catalogo-inicio.png" data-caption="Pantalla principal del catálogo público de Lili Beauty en celular">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Paso 01 · Portada y Filtros</span>
+            <h3 class="chapter-heading">Así ven tus clientas el catálogo apenas abren el link</h3>
+            <p class="chapter-intro">La tienda está diseñada limpia y sin botones complicados para que la clienta encuentre su maquillaje en segundos desde el celular.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Barra superior y botón Carrito:</strong> Arriba siempre se ve tu logo <strong>Lili Beauty</strong> y el botón negro <strong>Carrito</strong> con el numerito rosa que indica cuántos productos lleva agregados.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">2</span>
+                <div class="feature-body"><strong>Tarjeta de Transparencia (Opción B):</strong> Le explica en una sola frase que los productos son 100% originales, que el precio ya incluye envío aéreo y gestión, y que para encargos solo abona el 50%.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">3</span>
+                <div class="feature-body"><strong>Buscador y Orden:</strong> Puede escribir palabras como <em>"rubor"</em>, <em>"lip oil"</em> o <em>"primer"</em> y filtrar al instante, u ordenar de menor a mayor precio.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Botones de Categoría y Disponibilidad:</strong> La fila negra filtra por tipo (<em>Rostro, Labios, Ojos, Herramientas</em>) y la fila lila filtra lo que tienes en <strong>Entrega Inmediata</strong> (para hoy) frente a lo que es <strong>Por Encargo (50%)</strong>.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">5</span>
+                <div class="feature-body"><strong>Tarjetas de Producto (2 columnas en celular):</strong> Cada foto muestra arriba si es <strong>Inmediata</strong> (punto verde) o <strong>Encargo 50%</strong> (punto rosa), el precio de referencia SHEGLAM y el precio final puesto en su mano.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 2 -->
+    <section class="chapter" id="cap-2">
+      <div class="container">
+        <article class="chapter-card is-reversed">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/02-producto-detalle.png" data-caption="Ventana de detalle de producto con tonos y desglose de precio" role="button" tabindex="0" aria-label="Ampliar imagen de detalle de producto">
+              <img class="phone-screen" src="./img/guia/02-producto-detalle.png" alt="Captura real del detalle de producto en Lili Beauty" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/02-producto-detalle.png" data-caption="Ventana de detalle de producto con tonos y desglose de precio">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Paso 02 · Ficha del Producto</span>
+            <h3 class="chapter-heading">Elegir tono, ver desglose y agregar al carrito</h3>
+            <p class="chapter-intro">Cuando la clienta toca la foto o el título de cualquier producto, sube esta ventana elegante desde abajo con toda la información clara.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Selector de Tono / Variante:</strong> Si el producto tiene varios tonos (como <em>Pink Slip, Love Cake, Devoted</em>), la clienta toca el que quiere y se resalta en rosa para que quede anotado en su pedido.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">2</span>
+                <div class="feature-body"><strong>Cuadro de Desglose de Precio:</strong> Muestra de forma transparente el <em>Precio oficial SHEGLAM</em>, el <em>Envío aéreo + empaque</em>, tu <em>Gestión</em> y el <strong>Precio final en tu mano</strong> (más el <strong>Abono 50%</strong> si es por encargo). Si desactivas la Opción B en el Admin, aquí solo se muestra el precio final limpio.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">3</span>
+                <div class="feature-body"><strong>Cantidad (<code>− 1 +</code>) y Botón Agregar:</strong> Puede elegir 1, 2 o más unidades y al tocar el botón rosa <strong>Agregar</strong> se suma al carrito y aparece una barra flotante negra abajo para ir directo a pagar.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Link de referencia oficial:</strong> Si el producto tiene su link de SHEGLAM cargado, abajo aparece un enlace discreto para que la clienta confirme que el producto es real y original.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 3 -->
+    <section class="chapter" id="cap-3">
+      <div class="container">
+        <article class="chapter-card">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/03-carrito-whatsapp.png" data-caption="Carrito deslizable listo para enviar pedido ordenado a WhatsApp" role="button" tabindex="0" aria-label="Ampliar imagen del carrito">
+              <img class="phone-screen" src="./img/guia/03-carrito-whatsapp.png" alt="Captura real del carrito con cierre por WhatsApp" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/03-carrito-whatsapp.png" data-caption="Carrito deslizable listo para enviar pedido ordenado a WhatsApp">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Paso 03 · Cierre de Venta</span>
+            <h3 class="chapter-heading">El Carrito y el pedido automático a tu WhatsApp</h3>
+            <p class="chapter-intro">Aquí ocurre la magia: el catálogo hace la cuenta por ti y evita que pierdas tiempo sumando pedidos a mano.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Lista de productos elegidos:</strong> Muestra foto, tono elegido, si es inmediata o encargo, botones <strong>− / +</strong> para cambiar cantidad y la <strong>×</strong> para quitar un artículo.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">2</span>
+                <div class="feature-body"><strong>Datos para el despacho:</strong> La clienta coloca su <strong>Nombre</strong>, <strong>Ciudad / Agencia MRW</strong>, elige cómo quiere recibir (<em>MRW, Zoom, Tealca o Delivery Local</em>) y cómo prefiere pagar (<em>Pago Móvil, Binance, Zelle o Efectivo</em>).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">3</span>
+                <div class="feature-body"><strong>Total del pedido vs Monto para confirmar hoy:</strong> El sistema calcula solo dos cifras:<br>• <strong>Total pedido:</strong> suma de todo.<br>• <strong>Monto para confirmar hoy:</strong> cobra el <strong>100%</strong> de lo que es Entrega Inmediata + el <strong>50% de abono</strong> de lo que es Por Encargo.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Botón "Enviar Pedido por WhatsApp →":</strong> Abre directamente tu WhatsApp con el mensaje ya redactado, numerado, con emojis, tonos, cantidades y totales. La clienta solo toca Enviar y tú le pasas tus datos de pago.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PARTE 2: EL PANEL ADMIN PRIVADO -->
+    <!-- ========================================== -->
+    <section class="part-header">
+      <div class="container">
+        <span class="part-pill">Parte 2 · Tu Panel Admin Privado (admin.html)</span>
+        <h2 class="part-title">Todas las funciones del Admin explicadas al detalle</h2>
+        <p class="part-sub">El Admin es tu oficina privada. Nadie más puede modificar tu tienda. Todo se controla desde las 4 pestañas de abajo con una sola mano.</p>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 4: ACCESO / BLOQUEO -->
+    <section class="chapter" id="cap-4">
+      <div class="container">
+        <article class="chapter-card is-reversed">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/04-admin-bloqueo.png" data-caption="Pantalla privada de acceso con contraseña cifrada" role="button" tabindex="0" aria-label="Ampliar imagen de acceso al admin">
+              <img class="phone-screen" src="./img/guia/04-admin-bloqueo.png" alt="Captura real de la pantalla de acceso con contraseña del Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/04-admin-bloqueo.png" data-caption="Pantalla privada de acceso con contraseña cifrada">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 01 · Pantalla de Entrada</span>
+            <h3 class="chapter-heading">Cómo entrar al Panel Admin con tu contraseña</h3>
+            <p class="chapter-intro">Cada vez que abras <code>admin.html</code> en una pestaña nueva verás esta pantalla de seguridad.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Caja "Tu contraseña":</strong> Escribe tu contraseña privada (respeta mayúsculas y minúsculas).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">2</span>
+                <div class="feature-body"><strong>Botón del ojito (👁):</strong> Tócalo si quieres ver las letras que estás escribiendo para no equivocarte en el teclado del celular.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">3</span>
+                <div class="feature-body"><strong>Botón "Desbloquear Panel":</strong> Al entrar, la sesión queda abierta mientras no cierres la pestaña ni toques el candado de salida.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Accesos rápidos abajo:</strong> Si solo quieres abrir rápido tu catálogo o revisar tu plan de negocio sin entrar al Admin, toca <strong>Ver Catálogo</strong> o <strong>Plan de Negocio</strong>.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 5: INICIO -->
+    <section class="chapter" id="cap-5">
+      <div class="container">
+        <article class="chapter-card">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/05-admin-inicio.png" data-caption="Pestaña Inicio del Panel Admin con resumen financiero y accesos rápidos" role="button" tabindex="0" aria-label="Ampliar imagen de Inicio del Admin">
+              <img class="phone-screen" src="./img/guia/05-admin-inicio.png" alt="Captura real de la pestaña Inicio en el Panel Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/05-admin-inicio.png" data-caption="Pestaña Inicio del Panel Admin con resumen financiero y accesos rápidos">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 02 · Pestaña Inicio</span>
+            <h3 class="chapter-heading">Tu tablero de control y la barra inferior</h3>
+            <p class="chapter-intro">Es lo primero que ves al entrar: te da un vistazo de la salud de tu tienda en 2 segundos sin tener que buscar nada.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Barra superior (siempre visible):</strong><br>• <strong>Bolita verde:</strong> todo está al día y publicado.<br>• <strong>Bolita naranja:</strong> hiciste cambios en tu teléfono que todavía falta publicar en internet.<br>• <strong>Tienda ↗:</strong> abre tu catálogo para ver cómo va quedando.<br>• <strong>Candado (🔒):</strong> cierra y bloquea el Admin al instante.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">2</span>
+                <div class="feature-body"><strong>Tarjeta negra protagonista:</strong> Te dice en vivo cuánto estás ganando en promedio por cada producto vendido y cuál es el precio promedio de tu catálogo.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">3</span>
+                <div class="feature-body"><strong>4 cuadritos de resumen:</strong> Muestran cuántos productos tienes activos (cuántos <em>inmediata</em> y cuántos <em>encargo</em>), tu <strong>Margen Global (%)</strong>, tu <strong>Empaque Base ($)</strong> y si está activa la <strong>Opción B</strong>.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Acciones Rápidas (4 botones):</strong> Atajos en 1 toque para <em>crear un producto nuevo</em>, <em>ir a Publicar</em>, <em>ver el catálogo</em> o <em>abrir el Plan de Negocio</em>.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">5</span>
+                <div class="feature-body"><strong>Barra inferior fija (4 pestañas):</strong> Siempre está al alcance de tu pulgar para saltar entre <strong>Inicio</strong>, <strong>Productos</strong>, <strong>Tienda</strong> y <strong>Publicar</strong> sin hacer scroll largo.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 6: PRODUCTOS -->
+    <section class="chapter" id="cap-6">
+      <div class="container">
+        <article class="chapter-card is-reversed">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/06-admin-productos.png" data-caption="Pestaña Productos: gestionar precios, disponibilidad y añadir nuevos" role="button" tabindex="0" aria-label="Ampliar imagen de pestaña Productos">
+              <img class="phone-screen" src="./img/guia/06-admin-productos.png" alt="Captura real de la pestaña Productos en el Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/06-admin-productos.png" data-caption="Pestaña Productos: gestionar precios, disponibilidad y añadir nuevos">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 03 · Pestaña Productos</span>
+            <h3 class="chapter-heading">Controla todo tu inventario en segundos</h3>
+            <p class="chapter-intro">Aquí ves cada producto de tu tienda junto a su costo real, su precio de venta y tu ganancia limpia en verde.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Buscador y filtros rápidos:</strong> Escribe el nombre de un producto o toca <em>Inmediata</em>, <em>Encargo</em> o una categoría (<em>Rostro, Labios, Ojos...</em>) para encontrarlo rápido.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">2</span>
+                <div class="feature-body"><strong>Línea de rentabilidad:</strong> En cada producto ves de un vistazo:<br><code>SHEGLAM $5.06 → Venta $12.43 (+$4.97)</code><br>El número verde es exactamente lo que te queda de ganancia limpia por esa pieza.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">3</span>
+                <div class="feature-body"><strong>Interruptor rápido ("Entrega Inmediata ↔" / "Por Encargo 50% ↔"):</strong> ¡Súper útil! Cuando te llegue un paquete de EE.UU. y ya tengas el producto en tu casa, solo tocas esa pastillita y en 1 segundo cambia a <strong>Entrega Inmediata</strong> (y si se agotó, lo vuelves a tocar para pasarlo a <strong>Por Encargo</strong>).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Botones Editar y Borrar:</strong> <em>Editar</em> abre la ficha del producto para cambiar precio, foto o tonos. <em>Borrar</em> tiene doble seguridad: al tocarlo una vez cambia a <strong>"Confirmar"</strong> y solo se elimina si lo tocas una segunda vez (así nunca borras nada por accidente).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">5</span>
+                <div class="feature-body"><strong>Botón flotante rosa "+ Nuevo":</strong> Siempre flota abajo a la derecha en esta pantalla para agregar un producto nuevo al instante.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 7: AGREGAR / EDITAR PRODUCTO -->
+    <section class="chapter" id="cap-7">
+      <div class="container">
+        <article class="chapter-card">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/07-admin-nuevo-producto.png" data-caption="Editor de producto con calculadora en vivo y carga de foto" role="button" tabindex="0" aria-label="Ampliar imagen del editor de producto">
+              <img class="phone-screen" src="./img/guia/07-admin-nuevo-producto.png" alt="Captura real del formulario Nuevo Producto en el Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/07-admin-nuevo-producto.png" data-caption="Editor de producto con calculadora en vivo y carga de foto">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 04 · Crear y Editar Productos</span>
+            <h3 class="chapter-heading">Cómo subir un producto nuevo desde tu celular</h3>
+            <p class="chapter-intro">Al tocar <strong>+ Nuevo</strong> (o <strong>Editar</strong> en un producto existente) se abre esta ventana que calcula tus precios mientras escribes.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num is-rose">1</span>
+                <div class="feature-body"><strong>Calculadora en vivo arriba:</strong> Muestra <em>Costo total</em>, <em>Precio venta</em> (en rosa) y <em>Tu ganancia</em> (en verde). Cada vez que cambias el precio de SHEGLAM o el flete, esos 3 números se actualizan solos.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">2</span>
+                <div class="feature-body"><strong>Datos básicos:</strong> Escribe el <strong>Nombre</strong>, elige la <strong>Categoría</strong> (<em>Rostro, Labios, Ojos, Herramientas o Combos</em>) y si es <strong>Por Encargo</strong> o <strong>Entrega Inmediata</strong>.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">3</span>
+                <div class="feature-body"><strong>Precios (automático o manual):</strong><br>• Coloca el <strong>Precio oficial SHEGLAM</strong> y el <strong>Flete aéreo estimado</strong> (normalmente entre <strong>$1.40</strong> y <strong>$2.60</strong> por maquillaje liviano).<br>• <strong>Precio manual (opcional):</strong> déjalo vacío para que se calcule automático con tu margen, o escribe un número exacto (ej. <strong>12</strong>) si prefieres venderlo a un precio redondo.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Etiqueta y Tonos:</strong> Pon una palabrita corta en <em>Etiqueta</em> (ej. <em>Top Viral</em>, <em>Nuevo</em>) y escribe los tonos separados por coma (ej. <em>Pink Slip, Love Cake, Devoted</em>).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">5</span>
+                <div class="feature-body"><strong>Subir foto del producto:</strong> Toca el botón de archivo para elegir una foto directo de la <strong>galería o cámara de tu teléfono</strong>. El sistema la achica y optimiza automáticamente para que no pese y cargue rápido. <em>(También puedes escribir una ruta como <code>./img/11-foto.webp</code> si la subiste aparte).</em></div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">6</span>
+                <div class="feature-body"><strong>Descripción, Link oficial y Guardar:</strong> Escribe una frase bonita explicando qué hace el producto, pega opcionalmente su link de SHEGLAM y toca el botón rosa <strong>Agregar producto al catálogo</strong>.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 8: MI TIENDA -->
+    <section class="chapter" id="cap-8">
+      <div class="container">
+        <article class="chapter-card is-reversed">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/08-admin-tienda.png" data-caption="Pestaña Tienda: nombre, WhatsApp, cinta superior y margen global" role="button" tabindex="0" aria-label="Ampliar imagen de pestaña Tienda">
+              <img class="phone-screen" src="./img/guia/08-admin-tienda.png" alt="Captura real de la pestaña Tienda en el Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/08-admin-tienda.png" data-caption="Pestaña Tienda: nombre, WhatsApp, cinta superior y margen global">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 05 · Pestaña Tienda</span>
+            <h3 class="chapter-heading">Personaliza el nombre, WhatsApp y tus ganancias</h3>
+            <p class="chapter-intro">Desde aquí ajustas las reglas generales de toda tu tienda en un solo lugar, sin tener que editar producto por producto.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Nombre y Subtítulo:</strong> Cambia <em>Lili Beauty</em> o la frase de portada cuando quieras. La letra del logo arriba se actualiza sola con la inicial del nombre que escribas.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">2</span>
+                <div class="feature-body"><strong>WhatsApp de pedidos:</strong> En el primer campo va el número con código de país y sin espacios ni signo más (ej. <code>584126289001</code>). En el segundo va cómo quieres que se lea bonito (ej. <code>+58 412-6289001</code>). Abajo tienes el botón <strong>Probar botón de WhatsApp ↗</strong> para confirmar que abre tu chat.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">3</span>
+                <div class="feature-body"><strong>Cinta superior:</strong> Es el texto negro que sale arriba de toda la tienda (ej. <em>"Cierre de lote SHEGLAM: Viernes 6:00 p. m."</em>). Cámbialo cada semana o cuando tengas alguna promo especial.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Margen global (%) y Empaque base (USD):</strong> Si subes o bajas el porcentaje (por ejemplo de <strong>40%</strong> a <strong>30%</strong>), <strong>todos los precios de tu tienda se recalculan automáticamente</strong> (excepto los que tengan precio manual). La cajita de ejemplo abajo te muestra cómo quedaría un producto de <strong>$5</strong>.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">5</span>
+                <div class="feature-body"><strong>Check "Mostrar precio oficial SHEGLAM (Opción B)":</strong> Si lo dejas marcado, las clientas ven el precio oficial de SHEGLAM en la tarjeta y el desglose. Si lo desmarcas, solo verán el precio final de venta. Al final toca <strong>Guardar configuración</strong>.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 9: SEGURIDAD / CONTRASEÑA -->
+    <section class="chapter" id="cap-9">
+      <div class="container">
+        <article class="chapter-card">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/09-admin-seguridad.png" data-caption="Bloque de Seguridad para cambiar la contraseña cifrada del Admin" role="button" tabindex="0" aria-label="Ampliar imagen de cambio de contraseña">
+              <img class="phone-screen" src="./img/guia/09-admin-seguridad.png" alt="Captura real del bloque Cambiar contraseña en el Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/09-admin-seguridad.png" data-caption="Bloque de Seguridad para cambiar la contraseña cifrada del Admin">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 06 · Seguridad Privada</span>
+            <h3 class="chapter-heading">Cómo cambiar tu contraseña cuando quieras</h3>
+            <p class="chapter-intro">Bajando un poquito dentro de la misma pestaña <strong>Tienda</strong> encuentras la tarjeta de seguridad para cambiar tu clave de entrada.</p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num">1</span>
+                <div class="feature-body"><strong>Contraseña actual:</strong> Escribe la contraseña con la que entraste hoy (por seguridad verifica que eres tú).</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-rose">2</span>
+                <div class="feature-body"><strong>Nueva contraseña y Confirmar:</strong> Puedes usar letras, números y símbolos (mínimo 4 caracteres) y repetirla exactamente igual abajo.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">3</span>
+                <div class="feature-body"><strong>Protección cifrada (SHA-256):</strong> Al tocar <strong>Actualizar contraseña</strong>, el sistema la convierte en un código secreto irreversible antes de guardarla — así nadie puede ver tu clave aunque mire los archivos en GitHub.</div>
+              </li>
+            </ul>
+
+            <div class="tip-box">
+              <strong>¡No lo olvides!</strong> Después de cambiar tu contraseña, ve a la pestaña <strong>Publicar</strong> y publica los cambios para que la nueva contraseña empiece a funcionar en todos tus dispositivos.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 10: PUBLICAR -->
+    <section class="chapter" id="cap-10">
+      <div class="container">
+        <article class="chapter-card is-reversed">
+          <div class="phone-col">
+            <div class="phone-frame" data-zoom="./img/guia/10-admin-publicar.png" data-caption="Pestaña Publicar: subir cambios en 1 toque a GitHub Pages o descargar respaldo" role="button" tabindex="0" aria-label="Ampliar imagen de pestaña Publicar">
+              <img class="phone-screen" src="./img/guia/10-admin-publicar.png" alt="Captura real de la pestaña Publicar en el Admin" loading="eager">
+            </div>
+            <button type="button" class="zoom-hint" data-zoom="./img/guia/10-admin-publicar.png" data-caption="Pestaña Publicar: subir cambios en 1 toque a GitHub Pages o descargar respaldo">
+              &#128269; Toca la foto para ampliar
+            </button>
+          </div>
+
+          <div>
+            <span class="chapter-tag">Admin 07 · Pestaña Publicar (¡Muy Importante!)</span>
+            <h3 class="chapter-heading">Cómo hacer que tus clientas vean los cambios en internet</h3>
+            <p class="chapter-intro">
+              Piénsalo como un <strong>borrador</strong>: cada vez que agregas un producto o cambias un precio en el Admin, primero se guarda solo en tu celular para que puedas revisarlo tranquila en <strong>Tienda ↗</strong>. Cuando veas la <strong>bolita naranja</strong> y estés lista para que <strong>todas las clientas</strong> lo vean en la página web, entras aquí y eliges una de estas 2 opciones:
+            </p>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-num is-rose">1</span>
+                <div class="feature-body"><strong>Opción 1 — Publicar en 1 toque (Automático desde el celular):</strong><br>Se configura una sola vez llenando:<br>• <em>Usuario de GitHub</em> (<code>osbardelin</code>)<br>• <em>Nombre del repositorio</em> (<code>Lili-Beauty</code>)<br>• <em>Rama</em> (dejar <code>main</code>)<br>• <em>Token de GitHub</em> (una llave privada que creas en GitHub en 1 minuto).<br>Después, cada vez que hagas cambios solo tocas el botón rosa <strong>Publicar ahora en GitHub Pages →</strong> y en 1 minuto toda la web queda actualizada.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">2</span>
+                <div class="feature-body"><strong>Botones "Guardar conexión" y "Borrar token local":</strong> Guardan tu llave únicamente dentro de tu teléfono (jamás se sube a internet) o la borran si cambias de celular.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num is-lilac">3</span>
+                <div class="feature-body"><strong>Opción 2 — Manual / Respaldo (sin Token):</strong> Más abajo verás el botón negro <strong>Descargar data/productos.js</strong> y <strong>Copiar código completo</strong>. Si prefieres no usar Token, descargas ese único archivito y lo reemplazas dentro de la carpeta <code>data/</code> en GitHub.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-num">4</span>
+                <div class="feature-body"><strong>Botón "Descartar cambios locales":</strong> Si estuviste probando cambios de prueba y te arrepentiste, tócalo dos veces y todo vuelve exactamente como estaba publicado en la página.</div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DUDAS FRECUENTES -->
+    <section class="faq-section" id="dudas">
+      <div class="container">
+        <span class="mono-label">Respuestas rápidas · Cero enredos</span>
+        <h2 class="part-title" style="margin-top:8px;">Preguntas frecuentes del día a día</h2>
+
+        <div class="accordion">
+          <div class="acc-item is-open">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <span>1. Cambié un precio en mi celular, ¿por qué mi amiga todavía ve el precio viejo?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              Porque primero se guarda en tu teléfono como vista previa (por eso sale la bolita naranja arriba). Solo entra a la pestaña <strong>Publicar</strong> y toca <strong>Publicar ahora en GitHub Pages</strong> (o sube el archivo <code>productos.js</code>). Espera 1 minuto y dile a tu amiga que recargue la página.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>2. ¿Puedo ponerle a un producto un precio redondo (ej. $10 o $15 exactos)?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              ¡Sí! Entra a <strong>Productos → Editar</strong> en ese artículo, llena el campo <strong>Precio manual (opcional)</strong> con el número exacto que quieres cobrar (ej. <code>10</code>) y guarda. La barra de arriba te mostrará de inmediato cuánto te queda de ganancia con ese precio.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>3. ¿Puedo usar fotos tomadas con la cámara de mi celular o capturas de SHEIN?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              Sí, cualquiera de las dos sirve. Al seleccionarla desde el formulario de <strong>Nuevo producto</strong>, el Admin la recorta de peso automáticamente para que no trabe tu tienda. <em>Consejo:</em> usa fotos cuadradas o verticales con fondo claro y buena luz natural para que toda la tienda se vea uniforme.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>4. ¿Si le presto mi teléfono a alguien puede entrar al Admin?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              Antes de prestar tu teléfono solo toca el botón del <strong>Candado (🔒)</strong> arriba a la derecha. La pantalla se bloquea de inmediato y nadie puede entrar sin escribir tu contraseña.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>5. ¿Qué hago si algún día se me olvida la contraseña del Admin?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              No pierdes tu tienda ni tus productos. Como tú eres dueña del repositorio en GitHub, solo tienes que pedir generar un nuevo código cifrado (hash) para tu nueva contraseña y pegarlo en la línea <code>adminPinHash</code> del archivo <code>data/productos.js</code>.
+            </div></div></div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span>6. ¿Cómo creo el Token de GitHub para publicar en 1 toque desde el celular?</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-panel"><div class="acc-inner"><div class="acc-body">
+              1. Inicia sesión en <strong>github.com</strong>.<br>
+              2. Toca tu foto de perfil arriba a la derecha → <strong>Settings</strong>.<br>
+              3. Baja hasta el final del menú izquierdo y entra en <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.<br>
+              4. Ponle un nombre (ej. <em>Admin Lili Celular</em>), en <em>Repository access</em> elige <strong>Only select repositories → Lili-Beauty</strong>.<br>
+              5. En <em>Repository permissions</em> busca <strong>Contents</strong> y cámbialo a <strong>Read and write</strong>.<br>
+              6. Dale a <strong>Generate token</strong>, copia el código largo que empieza por <code>github_pat_...</code> y pégalo en tu Admin → pestaña <strong>Publicar</strong> → <strong>Guardar conexión</strong>. ¡Solo se hace una vez!
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:var(--ink);">Guía Visual de Uso · Lili Beauty</strong>
+          <span style="margin:0 8px;">&middot;</span>
+          Manual completo del Catálogo y Panel Admin
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="./index.html" class="btn btn-sm">Ir al Catálogo</a>
+          <a href="./admin.html" class="btn btn-dark btn-sm">Ir al Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la captura">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" src="" alt="Captura ampliada">
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Scroll Progress + Auto-centering Active Nav */
+      const progressBar = document.getElementById('progressBar');
+      const navContainer = document.querySelector('.nav-links');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      let lastId = '';
+
+      function onScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+
+        let current = sections[0] ? sections[0].id : '';
+        for (const s of sections) {
+          if (s.getBoundingClientRect().top <= 145) current = s.id;
+        }
+        if (current !== lastId) {
+          lastId = current;
+          navLinks.forEach(a => {
+            const active = a.getAttribute('href') === `#${current}`;
+            a.classList.toggle('is-active', active);
+            if (active && navContainer.scrollWidth > navContainer.clientWidth) {
+              const target = a.offsetLeft - (navContainer.clientWidth - a.offsetWidth) / 2;
+              navContainer.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+            }
+          });
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* 2. Print / PDF */
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      /* 3. Click-to-Zoom Image Lightbox */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || 'Captura ampliada';
+        lightboxCap.textContent = caption || '';
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-zoom]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.caption));
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(el.dataset.zoom, el.dataset.caption);
+          }
+        });
+      });
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+      /* 4. FAQ Accordion */
+      document.querySelectorAll('.acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.acc-item');
+          const wasOpen = item.classList.contains('is-open');
+          document.querySelectorAll('.acc-item').forEach(i => {
+            i.classList.remove('is-open');
+            i.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

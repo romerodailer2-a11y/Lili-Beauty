@@ -3,14 +3,16 @@
 Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, publicado en **GitHub Pages**.
 
 ## Enlaces en vivo
-- **Tienda / Catálogo público (para clientas):** https://romerodailer2-a11y.github.io/Lili-Beauty/
-- **App Admin móvil (gestión privada):** https://romerodailer2-a11y.github.io/Lili-Beauty/admin.html
-- **Plan de Negocio interactivo:** https://romerodailer2-a11y.github.io/Lili-Beauty/plan-de-negocio.html
+- **Tienda / Catálogo público (para clientas):** https://osbardelin.github.io/Lili-Beauty/
+- **App Admin móvil (gestión privada):** https://osbardelin.github.io/Lili-Beauty/admin.html
+- **Guía Visual de Uso (con capturas):** https://osbardelin.github.io/Lili-Beauty/Guia.html
+- **Plan de Negocio interactivo:** https://osbardelin.github.io/Lili-Beauty/plan-de-negocio.html
 
 ## Archivos del proyecto
 - `index.html` — **Catálogo público para clientas** (100% limpio sin botones técnicos, grilla de 2 columnas en celular, Opción B transparente con precio oficial SHEGLAM + desglose, selector de tonos y carrito conectado a WhatsApp `+58 412-6289001`).
 - `admin.html` — **App Privada de Administración** (diseñada para usar con una sola mano en el celular con barra inferior fija de 4 pestañas: *Inicio, Productos, Tienda y Publicar*; protegida con contraseña cifrada en SHA-256 editable desde el panel).
 - `plan-de-negocio.html` — **Plan de Negocio paso a paso** (calculadora de precios, proyecciones, guiones de WhatsApp y checklist interactivo de 90 días).
+- `Guia.html` — **Guía visual paso a paso** con 10 capturas reales explicando el catálogo y cada función del Admin en lenguaje simple.
 - `data/productos.js` — **Base de datos editable** con configuración de tienda y los 10 productos iniciales reales de SHEGLAM.
 - `img/` — **Fotos reales de los productos** en formato `.webp` ligero almacenadas localmente.
 
