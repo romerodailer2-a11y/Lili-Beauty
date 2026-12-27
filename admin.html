@@ -997,11 +997,17 @@
     (function () {
       'use strict';
 
-      const STORAGE_DATA_KEY = 'osba_beauty_catalog_override_v1';
-      const STORAGE_GH_KEY = 'osba_beauty_gh_creds_v1'; // Local-only, NEVER exported to productos.js!
-      const SESSION_AUTH_KEY = 'osba_beauty_admin_unlocked';
+      const STORAGE_DATA_KEY = 'lili_beauty_catalog_override_v2';
+      const STORAGE_GH_KEY = 'lili_beauty_gh_creds_v2'; // Local-only, NEVER exported to productos.js!
+      const SESSION_AUTH_KEY = 'lili_beauty_admin_unlocked_v2';
       const AUTH_SALT = 'osba-beauty-auth-v1::';
       const FALLBACK_HASH = '5e21c7088d5bb20a554d03a0506e2d25bbcd33eaab5ef7d913aada0363bac5dc';
+
+      /* Limpieza automática de datos de prueba heredados (v1) al abrir el Admin */
+      ['osba_beauty_catalog_override_v1', 'osba_beauty_gh_creds_v1', 'osba_beauty_cart_v1'].forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      try { sessionStorage.removeItem('osba_beauty_admin_unlocked'); } catch (e) {}
 
       /* Pure-JS SHA-256 (FIPS 180-4) so hashing works identically on https://, localhost, and file:// */
       function sha256Hex(str) {
@@ -1640,25 +1646,25 @@
                 Conecta tu repositorio una sola vez y cada cambio que hagas desde el teléfono se subirá a <code>data/productos.js</code> en 1 toque. Tu token se guarda <strong>solo en este dispositivo</strong> (nunca se incluye en el catálogo público).
               </p>
 
-              <form id="ghForm" class="form-grid">
+              <form id="ghForm" class="form-grid" autocomplete="off">
                 <div class="form-row-2">
                   <div class="field">
                     <label for="ghOwner">Usuario de GitHub</label>
-                    <input type="text" id="ghOwner" value="${esc(gh.owner || '')}" placeholder="Ej. osbardelin" autocomplete="off">
+                    <input type="text" id="ghOwner" value="${esc(gh.owner || '')}" placeholder="Ej. osbardelin" autocomplete="off" spellcheck="false">
                   </div>
                   <div class="field">
                     <label for="ghRepo">Nombre del repositorio</label>
-                    <input type="text" id="ghRepo" value="${esc(gh.repo || '')}" placeholder="Ej. Lili-Beauty" autocomplete="off">
+                    <input type="text" id="ghRepo" value="${esc(gh.repo || '')}" placeholder="Ej. Lili-Beauty" autocomplete="off" spellcheck="false">
                   </div>
                 </div>
                 <div class="form-row-2">
                   <div class="field">
                     <label for="ghBranch">Rama</label>
-                    <input type="text" id="ghBranch" value="${esc(gh.branch || 'main')}" placeholder="main">
+                    <input type="text" id="ghBranch" value="${esc(gh.branch || '')}" placeholder="main" autocomplete="off">
                   </div>
                   <div class="field">
                     <label for="ghToken">Personal Access Token (Fine-grained)</label>
-                    <input type="password" id="ghToken" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="off">
+                    <input type="password" id="ghToken" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="new-password">
                   </div>
                 </div>
                 <span class="field-hint" style="margin-top:-6px;">
@@ -1690,7 +1696,7 @@
                 <button type="button" class="btn btn-dark" id="downloadFileBtn" style="width:100%;min-height:44px;">Descargar data/productos.js</button>
                 <button type="button" class="btn" id="copyCodeBtn" style="width:100%;min-height:42px;">Copiar código completo</button>
                 <button type="button" class="btn btn-danger ${armedReset ? 'is-armed' : ''}" id="resetCatalogBtn" style="width:100%;min-height:40px;">
-                  ${armedReset ? 'Toca otra vez para restaurar datos originales' : 'Descartar cambios locales y restaurar archivo base'}
+                  ${armedReset ? 'Toca otra vez para limpiar pruebas locales y token' : 'Limpiar pruebas locales y restaurar catálogo base'}
                 </button>
               </div>
 
@@ -1817,12 +1823,14 @@
             return;
           }
           localStorage.removeItem(STORAGE_DATA_KEY);
+          localStorage.removeItem(STORAGE_GH_KEY);
+          ghCreds = {};
           hasLocalOverride = false;
           armedReset = false;
           state = JSON.parse(JSON.stringify(defaultData));
           syncBrandUI();
           renderPublish(root);
-          showToast('Datos restaurados al archivo base');
+          showToast('Pruebas locales borradas — catálogo restaurado');
         });
       }
 
@@ -1845,10 +1853,12 @@
         uploadedDataUrl = '';
         document.getElementById('sheetTitle').textContent = editing ? 'Editar producto' : 'Nuevo producto';
 
-        const initPrice = computePricing(editing || { sheinPrice: 5.99, shipCost: 1.80 });
+        const initPrice = editing
+          ? computePricing(editing)
+          : { landed: 0, finalPrice: 0, profit: 0 };
         const body = document.getElementById('sheetBody');
         body.innerHTML = `
-          <form id="prodEditorForm" class="form-grid">
+          <form id="prodEditorForm" class="form-grid" autocomplete="off">
             <div class="live-preview-strip" id="prodLiveCalc">
               <div><span>Costo total</span><strong>${fmtUSD(initPrice.landed)}</strong></div>
               <div><span>Precio venta</span><strong style="color:var(--accent);">${fmtUSD(initPrice.finalPrice)}</strong></div>
@@ -1879,11 +1889,11 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="fShein">Precio oficial SHEGLAM (USD)</label>
-                <input type="number" id="fShein" step="0.01" min="0.5" value="${editing ? editing.sheinPrice : '5.99'}" required>
+                <input type="number" id="fShein" step="0.01" min="0.5" value="${editing ? editing.sheinPrice : ''}" placeholder="Ej. 5.99" required>
               </div>
               <div class="field">
                 <label for="fShip">Flete aéreo est. (USD)</label>
-                <input type="number" id="fShip" step="0.1" min="0" value="${editing ? editing.shipCost : '1.80'}" required>
+                <input type="number" id="fShip" step="0.1" min="0" value="${editing ? editing.shipCost : ''}" placeholder="Ej. 1.80" required>
               </div>
             </div>
 
@@ -1894,20 +1904,20 @@
               </div>
               <div class="field">
                 <label for="fBadge">Etiqueta corta</label>
-                <input type="text" id="fBadge" value="${esc(editing ? (editing.badge || '') : 'Nuevo')}" placeholder="Top Viral">
+                <input type="text" id="fBadge" value="${esc(editing ? (editing.badge || '') : '')}" placeholder="Ej. Top Viral">
               </div>
             </div>
 
             <div class="field">
               <label for="fShades">Tonos / variantes (separados por coma)</label>
-              <input type="text" id="fShades" value="${esc(editing ? (editing.shades || []).join(', ') : 'Original')}" placeholder="Ej. Soft Tan, Golden Sun">
+              <input type="text" id="fShades" value="${esc(editing ? (editing.shades || []).join(', ') : '')}" placeholder="Ej. Soft Tan, Golden Sun">
             </div>
 
             <div class="field">
               <label for="fFile">Foto del producto (galería, cámara o PC)</label>
               <input type="file" id="fFile" accept="image/*" style="padding:8px;">
               <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                <img id="fPreviewImg" src="${esc(editing ? editing.image : './img/01-color-bloom-blush.webp')}" alt="Vista previa" style="width:52px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:9px;padding:3px;flex-shrink:0;">
+                <img id="fPreviewImg" src="${esc(editing ? editing.image : './img/logo-lili-beauty.webp')}" alt="Vista previa" style="width:52px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:9px;padding:3px;flex-shrink:0;">
                 <div style="flex:1;">
                   <input type="text" id="fImgPath" value="${esc(editing ? editing.image : '')}" placeholder="./img/11-producto.webp">
                   <span class="field-hint">Si subes foto arriba, se comprime automáticamente.</span>
@@ -1932,12 +1942,17 @@
         `;
 
         function syncLiveCalc() {
+          const sheinVal = parseFloat(document.getElementById('fShein').value);
+          const shipVal = parseFloat(document.getElementById('fShip').value);
           const customP = parseFloat(document.getElementById('fCustom').value);
-          const pr = computePricing({
-            sheinPrice: parseFloat(document.getElementById('fShein').value) || 0,
-            shipCost: parseFloat(document.getElementById('fShip').value) || 0,
-            customPrice: !isNaN(customP) && customP > 0 ? customP : null
-          });
+          const hasInput = (!isNaN(sheinVal) && sheinVal > 0) || (!isNaN(customP) && customP > 0);
+          const pr = hasInput
+            ? computePricing({
+                sheinPrice: !isNaN(sheinVal) ? sheinVal : 0,
+                shipCost: !isNaN(shipVal) ? shipVal : 0,
+                customPrice: !isNaN(customP) && customP > 0 ? customP : null
+              })
+            : { landed: 0, finalPrice: 0, profit: 0 };
           document.getElementById('prodLiveCalc').innerHTML = `
             <div><span>Costo total</span><strong>${fmtUSD(pr.landed)}</strong></div>
             <div><span>Precio venta</span><strong style="color:var(--accent);">${fmtUSD(pr.finalPrice)}</strong></div>
@@ -1968,18 +1983,19 @@
         document.getElementById('prodEditorForm').addEventListener('submit', e => {
           e.preventDefault();
           const rawPath = document.getElementById('fImgPath').value.trim();
-          const imgFinal = uploadedDataUrl || (rawPath && !rawPath.startsWith('(') ? rawPath : './img/01-color-bloom-blush.webp');
+          const imgFinal = uploadedDataUrl || (rawPath && !rawPath.startsWith('(') ? rawPath : './img/logo-lili-beauty.webp');
           const customP = parseFloat(document.getElementById('fCustom').value);
+          const shadesList = document.getElementById('fShades').value.split(',').map(x => x.trim()).filter(Boolean);
           const item = {
             id: editing ? editing.id : 'sg-' + Date.now().toString(36),
             name: document.getElementById('fName').value.trim(),
             brand: editing ? (editing.brand || 'SHEGLAM') : 'SHEGLAM',
             category: document.getElementById('fCat').value,
             availability: document.getElementById('fAvail').value,
-            sheinPrice: parseFloat(document.getElementById('fShein').value) || 5,
-            shipCost: parseFloat(document.getElementById('fShip').value) || 1.8,
+            sheinPrice: parseFloat(document.getElementById('fShein').value) || 0,
+            shipCost: parseFloat(document.getElementById('fShip').value) || 0,
             customPrice: !isNaN(customP) && customP > 0 ? customP : null,
-            shades: document.getElementById('fShades').value.split(',').map(x => x.trim()).filter(Boolean),
+            shades: shadesList.length ? shadesList : ['Original'],
             badge: document.getElementById('fBadge').value.trim(),
             desc: document.getElementById('fDesc').value.trim(),
             image: imgFinal,

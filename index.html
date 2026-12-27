@@ -1119,8 +1119,13 @@
     (function () {
       'use strict';
 
-      const STORAGE_DATA_KEY = 'osba_beauty_catalog_override_v1';
-      const STORAGE_CART_KEY = 'osba_beauty_cart_v1';
+      const STORAGE_DATA_KEY = 'lili_beauty_catalog_override_v2';
+      const STORAGE_CART_KEY = 'lili_beauty_cart_v2';
+
+      /* Limpieza automática de datos de prueba heredados (v1) */
+      ['osba_beauty_catalog_override_v1', 'osba_beauty_cart_v1'].forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
 
       /* ---------- 1. State Initialization ---------- */
       const defaultData = JSON.parse(JSON.stringify(window.OSBA_CATALOG_DATA || {
