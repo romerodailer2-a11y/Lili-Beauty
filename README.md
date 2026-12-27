@@ -1,11 +1,11 @@
-# Osba Beauty · Tienda Web + App Admin Móvil + Plan de Negocio
+# Lili Beauty · Tienda Web + App Admin Móvil + Plan de Negocio
 
 Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, publicado en **GitHub Pages**.
 
 ## Enlaces en vivo
-- **Tienda / Catálogo público (para clientas):** https://romerodailer2-a11y.github.io/Osba-Beauty/
-- **App Admin móvil (gestión privada):** https://romerodailer2-a11y.github.io/Osba-Beauty/admin.html
-- **Plan de Negocio interactivo:** https://romerodailer2-a11y.github.io/Osba-Beauty/plan-de-negocio.html
+- **Tienda / Catálogo público (para clientas):** https://romerodailer2-a11y.github.io/Lili-Beauty/
+- **App Admin móvil (gestión privada):** https://romerodailer2-a11y.github.io/Lili-Beauty/admin.html
+- **Plan de Negocio interactivo:** https://romerodailer2-a11y.github.io/Lili-Beauty/plan-de-negocio.html
 
 ## Archivos del proyecto
 - `index.html` — **Catálogo público para clientas** (100% limpio sin botones técnicos, grilla de 2 columnas en celular, Opción B transparente con precio oficial SHEGLAM + desglose, selector de tonos y carrito conectado a WhatsApp `+58 412-6289001`).
@@ -16,12 +16,12 @@ Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, pu
 
 ---
 
-## Cómo publicar gratis en GitHub Pages (3 pasos)
-1. Crea un repositorio público nuevo en [github.com](https://github.com) (ej. `osba-beauty`).
+## Cómo publicar en otra cuenta de GitHub (3 pasos)
+1. Crea un repositorio público nuevo en [github.com](https://github.com) (ej. `Lili-Beauty`).
 2. Sube el contenido completo de esta carpeta (`index.html`, `admin.html`, `plan-de-negocio.html`, `data/` e `img/`).
 3. Ve a **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
-   - **Link para tus clientas (bio de Instagram / WhatsApp):** `https://TU-USUARIO.github.io/osba-beauty/`
-   - **Link privado para ti (guárdalo en la pantalla de inicio de tu celular):** `https://TU-USUARIO.github.io/osba-beauty/admin.html`
+   - **Link para tus clientas (bio de Instagram / WhatsApp):** `https://TU-USUARIO.github.io/Lili-Beauty/`
+   - **Link privado para ti (guárdalo en la pantalla de inicio de tu celular):** `https://TU-USUARIO.github.io/Lili-Beauty/admin.html`
 
 ---
 

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Admin · Osba Beauty</title>
+  <title>Admin · Lili Beauty</title>
   <meta name="theme-color" content="#FAF8FC">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Osba Admin">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EO%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ctext x='90' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='96' font-weight='600' fill='%23F472B6'%3EO%3C/text%3E%3C/svg%3E">
+  <meta name="apple-mobile-web-app-title" content="Lili Admin">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ctext x='90' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='96' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -875,9 +875,9 @@
   <!-- PIN Lock Screen -->
   <main class="lock-screen" id="lockScreen">
     <section class="lock-card" aria-labelledby="lockTitle">
-      <div class="lock-mark" id="lockMark" aria-hidden="true">O</div>
+      <div class="lock-mark" id="lockMark" aria-hidden="true">L</div>
       <span class="mono-label">Panel Privado · Gestión Móvil</span>
-      <h1 id="lockTitle">Osba Beauty Admin</h1>
+      <h1 id="lockTitle">Lili Beauty Admin</h1>
       <p>Ingresa tu contraseña para administrar productos, precios, WhatsApp y publicar en GitHub Pages.</p>
       <form id="pinForm">
         <label for="pinInput" class="mono-label" style="display:block;text-align:left;margin-bottom:6px;">Contraseña de acceso</label>
@@ -902,9 +902,9 @@
     <aside class="sidebar" aria-label="Menú de administración">
       <div>
         <div class="sidebar-brand">
-          <span class="brand-mark" id="sideMark" aria-hidden="true">O</span>
+          <span class="brand-mark" id="sideMark" aria-hidden="true">L</span>
           <div>
-            <span class="brand-name" id="sideName">Osba Beauty</span>
+            <span class="brand-name" id="sideName">Lili Beauty</span>
             <span class="mono-label">Admin Studio</span>
           </div>
         </div>
@@ -939,7 +939,7 @@
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-left">
-          <span class="mobile-brand-mark" id="mobMark" aria-hidden="true">O</span>
+          <span class="mobile-brand-mark" id="mobMark" aria-hidden="true">L</span>
           <h1 class="topbar-title" id="viewHeading">Inicio</h1>
           <span class="status-pill" id="syncBadge">
             <span class="dot dot-ok" id="syncDot"></span>
@@ -1078,7 +1078,7 @@
 
       const defaultData = JSON.parse(JSON.stringify(window.OSBA_CATALOG_DATA || {
         store: {
-          name: 'Osba Beauty',
+          name: 'Lili Beauty',
           tagline: 'Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata',
           whatsapp: '584126289001',
           whatsappDisplay: '+58 412-6289001',
@@ -1170,8 +1170,8 @@
 
       /* ---------- Brand & Sync Status ---------- */
       function syncBrandUI() {
-        const name = state.store.name || 'Osba Beauty';
-        const initial = name.trim().charAt(0).toUpperCase() || 'O';
+        const name = state.store.name || 'Lili Beauty';
+        const initial = name.trim().charAt(0).toUpperCase() || 'L';
         document.title = `Admin · ${name}`;
         document.getElementById('lockTitle').textContent = `${name} Admin`;
         document.getElementById('lockMark').textContent = initial;
@@ -1498,7 +1498,7 @@
             <form id="storeForm" class="form-grid">
               <div class="field">
                 <label for="stName">Nombre de la tienda</label>
-                <input type="text" id="stName" value="${esc(s.name)}" placeholder="Ej. Osba Beauty" required>
+                <input type="text" id="stName" value="${esc(s.name)}" placeholder="Ej. Lili Beauty" required>
               </div>
 
               <div class="field">
@@ -1595,7 +1595,7 @@
 
         document.getElementById('storeForm').addEventListener('submit', e => {
           e.preventDefault();
-          state.store.name = document.getElementById('stName').value.trim() || 'Osba Beauty';
+          state.store.name = document.getElementById('stName').value.trim() || 'Lili Beauty';
           state.store.tagline = document.getElementById('stTagline').value.trim();
           state.store.whatsapp = document.getElementById('stWa').value.replace(/\D/g, '') || '584126289001';
           state.store.whatsappDisplay = document.getElementById('stWaDisp').value.trim() || `+${state.store.whatsapp}`;
@@ -1660,7 +1660,7 @@
                   </div>
                   <div class="field">
                     <label for="ghRepo">Nombre del repositorio</label>
-                    <input type="text" id="ghRepo" value="${esc(gh.repo || '')}" placeholder="Ej. osba-beauty" autocomplete="off">
+                    <input type="text" id="ghRepo" value="${esc(gh.repo || '')}" placeholder="Ej. Lili-Beauty" autocomplete="off">
                   </div>
                 </div>
                 <div class="form-row-2">

@@ -1,9 +1,9 @@
-// Archivo de datos del catálogo Osba Beauty (compatible con GitHub Pages y apertura local)
-// Puedes editarlo manualmente aquí O desde el botón "Admin" dentro de la web y descargar el archivo actualizado.
+// Archivo de datos del catálogo Lili Beauty (compatible con GitHub Pages y apertura local)
+// Puedes editarlo manualmente aquí O desde admin.html y descargar o publicar el archivo actualizado.
 
 window.OSBA_CATALOG_DATA = {
   store: {
-    name: "Osba Beauty",
+    name: "Lili Beauty",
     tagline: "Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata",
     whatsapp: "584126289001",
     whatsappDisplay: "+58 412-6289001",
