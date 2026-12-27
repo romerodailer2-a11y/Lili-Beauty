@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lili Admin">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ctext x='90' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='96' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./img/logo-lili-beauty.png">
+  <link rel="apple-touch-icon" href="./img/logo-lili-beauty.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -124,18 +124,16 @@
       box-shadow: var(--shadow-sm);
       text-align: center;
     }
-    .lock-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--ink);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
+    .lock-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(17, 17, 19, 0.08);
+      display: block;
       margin: 0 auto 14px;
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 600;
     }
     .lock-card h1 {
       margin: 0 0 6px;
@@ -227,17 +225,14 @@
       padding: 4px 6px 14px;
       border-bottom: 1px solid var(--border);
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--ink);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-xs);
       flex-shrink: 0;
     }
     .brand-name {
@@ -310,17 +305,14 @@
       gap: 10px;
       min-width: 0;
     }
-    .mobile-brand-mark {
+    .mobile-brand-logo {
       display: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--ink);
-      color: #FFFFFF;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       flex-shrink: 0;
     }
     .topbar-title {
@@ -817,7 +809,7 @@
       }
       .sidebar { display: none; }
       .bottom-nav { display: grid; }
-      .mobile-brand-mark { display: grid; }
+      .mobile-brand-logo { display: block; }
       .topbar { padding: 9px 14px; }
       .topbar-title { font-size: 17px; }
       .status-pill-text { display: none; }
@@ -875,7 +867,7 @@
   <!-- PIN Lock Screen -->
   <main class="lock-screen" id="lockScreen">
     <section class="lock-card" aria-labelledby="lockTitle">
-      <div class="lock-mark" id="lockMark" aria-hidden="true">L</div>
+      <img class="lock-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="112" height="112">
       <span class="mono-label">Panel Privado · Gestión Móvil</span>
       <h1 id="lockTitle">Lili Beauty Admin</h1>
       <p>Ingresa tu contraseña para administrar productos, precios, WhatsApp y publicar en GitHub Pages.</p>
@@ -902,7 +894,7 @@
     <aside class="sidebar" aria-label="Menú de administración">
       <div>
         <div class="sidebar-brand">
-          <span class="brand-mark" id="sideMark" aria-hidden="true">L</span>
+          <img class="brand-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="38" height="38">
           <div>
             <span class="brand-name" id="sideName">Lili Beauty</span>
             <span class="mono-label">Admin Studio</span>
@@ -939,7 +931,7 @@
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-left">
-          <span class="mobile-brand-mark" id="mobMark" aria-hidden="true">L</span>
+          <img class="mobile-brand-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="34" height="34">
           <h1 class="topbar-title" id="viewHeading">Inicio</h1>
           <span class="status-pill" id="syncBadge">
             <span class="dot dot-ok" id="syncDot"></span>
@@ -1171,12 +1163,8 @@
       /* ---------- Brand & Sync Status ---------- */
       function syncBrandUI() {
         const name = state.store.name || 'Lili Beauty';
-        const initial = name.trim().charAt(0).toUpperCase() || 'L';
         document.title = `Admin · ${name}`;
         document.getElementById('lockTitle').textContent = `${name} Admin`;
-        document.getElementById('lockMark').textContent = initial;
-        document.getElementById('sideMark').textContent = initial;
-        document.getElementById('mobMark').textContent = initial;
         document.getElementById('sideName').textContent = name;
 
         const syncDot = document.getElementById('syncDot');

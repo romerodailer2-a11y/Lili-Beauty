@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Guía Paso a Paso · Lili Beauty (Catálogo + Panel Admin)</title>
   <meta name="description" content="Guía visual fácil y detallada con capturas reales de todas las funciones del Catálogo y el Panel Admin móvil de Lili Beauty.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./img/logo-lili-beauty.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,17 +96,15 @@
       color: var(--ink);
       flex-shrink: 0;
     }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--ink);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
     }
     .brand-name { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.15; }
     .brand-sub {
@@ -617,7 +615,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#inicio">
-        <span class="brand-mark" aria-hidden="true">L</span>
+        <img class="brand-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="36" height="36">
         <span>
           <span class="brand-name">Lili Beauty · Guía Visual</span>
           <span class="brand-sub">Manual Fácil Paso a Paso</span>
@@ -688,7 +686,7 @@
               <strong style="color:var(--ink);display:block;margin-bottom:4px;">En Android (Chrome):</strong>
               1. Abre tu link del Admin en Chrome.<br>
               2. Toca los <strong>3 puntitos (⋮)</strong> arriba a la derecha.<br>
-              3. Elige <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>. ¡Listo! Te aparecerá el ícono negro con la <strong>L</strong> rosa.
+              3. Elige <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>. ¡Listo! Te aparecerá el ícono oficial del logo floral de <strong>Lili Beauty</strong>.
             </div>
             <div style="padding:14px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--border);font-size:13.5px;color:var(--ink-secondary);">
               <strong style="color:var(--ink);display:block;margin-bottom:4px;">En iPhone (Safari):</strong>
@@ -1051,7 +1049,7 @@
             <ul class="feature-list">
               <li class="feature-item">
                 <span class="feature-num">1</span>
-                <div class="feature-body"><strong>Nombre y Subtítulo:</strong> Cambia <em>Lili Beauty</em> o la frase de portada cuando quieras. La letra del logo arriba se actualiza sola con la inicial del nombre que escribas.</div>
+                <div class="feature-body"><strong>Nombre y Subtítulo:</strong> Cambia <em>Lili Beauty</em> o la frase de portada cuando quieras junto a tu logo oficial.</div>
               </li>
               <li class="feature-item">
                 <span class="feature-num is-lilac">2</span>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plan de Negocio · Emprendimiento de Maquillaje Digital — Osbardelin</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./img/logo-lili-beauty.png">
   <meta name="description" content="Plan de negocio estructurado paso a paso para tienda digital de maquillaje estilo SHEIN, catálogo web interactivo, cierre por WhatsApp Business y envíos nacionales vía MRW.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,18 +125,15 @@
       flex-shrink: 0;
     }
 
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--ink);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -1631,10 +1628,9 @@
         gap: 8px;
       }
 
-      .brand-mark {
-        width: 28px;
-        height: 28px;
-        font-size: 15px;
+      .brand-logo {
+        width: 32px;
+        height: 32px;
       }
 
       .brand-name {
@@ -1964,7 +1960,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#inicio">
-        <span class="brand-mark" aria-hidden="true">L</span>
+        <img class="brand-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="36" height="36">
         <span class="brand-text">
           <span class="brand-name">Lili Beauty · Plan de Negocio</span>
           <span class="brand-sub">Edición Osbardelin · 2026</span>

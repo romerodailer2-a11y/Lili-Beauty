@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lili Beauty · Catálogo Oficial SHEGLAM</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./img/logo-lili-beauty.png">
+  <link rel="apple-touch-icon" href="./img/logo-lili-beauty.png">
   <meta name="description" content="Catálogo interactivo de maquillaje original SHEGLAM con precios transparentes, entrega inmediata, pedidos por encargo y envíos MRW.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,17 +93,30 @@
       color: var(--ink);
       min-width: 0;
     }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--ink);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
+    }
+    .hero-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .hero-brand-medallion {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(17, 17, 19, 0.07);
       flex-shrink: 0;
     }
     .brand-info { min-width: 0; }
@@ -965,10 +979,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" id="brandLink">
-        <span class="brand-mark" id="brandMark" aria-hidden="true">L</span>
+        <img class="brand-logo" src="./img/logo-lili-beauty.webp" alt="Logo Lili Beauty" width="40" height="40">
         <span class="brand-info">
           <span class="brand-name" id="brandName">Lili Beauty</span>
-          <span class="brand-sub">SHEGLAM Oficial · Venezuela</span>
+          <span class="brand-sub">MAKEUP &amp; TRENDS · SHEGLAM</span>
         </span>
       </a>
 
@@ -994,8 +1008,13 @@
           </div>
 
           <aside class="transparency-box" aria-label="Modelo de precio transparente">
-            <span class="mono-label">Transparencia Total · Modelo Encargo</span>
-            <p class="formula-line">Ves el precio oficial de SHEGLAM + envío aéreo y gestión incluidos en el precio final.</p>
+            <div class="hero-brand-head">
+              <img class="hero-brand-medallion" src="./img/logo-lili-beauty.webp" alt="Lili Beauty Makeup &amp; Trends" width="72" height="72">
+              <div>
+                <span class="mono-label">Transparencia Total · Modelo Encargo</span>
+                <p class="formula-line" style="margin:4px 0 0;">Ves el precio oficial de SHEGLAM + envío aéreo y gestión incluidos en el precio final.</p>
+              </div>
+            </div>
             <div class="trust-pills">
               <span class="pill"><span class="dot dot-ok"></span>100% Original</span>
               <span class="pill"><span class="dot"></span>Abono 50% Encargo</span>
@@ -1194,7 +1213,6 @@
         document.title = `${s.name} · Catálogo Oficial SHEGLAM`;
         document.getElementById('announcementBar').textContent = s.batchNotice;
         document.getElementById('brandName').textContent = s.name;
-        document.getElementById('brandMark').textContent = (s.name || 'O').trim().charAt(0).toUpperCase();
         document.getElementById('heroTagline').textContent = s.tagline;
         document.getElementById('footerStoreName').textContent = s.name;
         document.getElementById('footerWhatsapp').textContent = s.whatsappDisplay || `+${s.whatsapp}`;
