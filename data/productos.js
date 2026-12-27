@@ -1,0 +1,158 @@
+// Archivo de datos del catálogo Osba Beauty (compatible con GitHub Pages y apertura local)
+// Puedes editarlo manualmente aquí O desde el botón "Admin" dentro de la web y descargar el archivo actualizado.
+
+window.OSBA_CATALOG_DATA = {
+  store: {
+    name: "Osba Beauty",
+    tagline: "Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata",
+    whatsapp: "584126289001",
+    whatsappDisplay: "+58 412-6289001",
+    batchNotice: "Cierre de lote SHEGLAM: Viernes 6:00 p. m. · Envíos MRW Cobro a Destino",
+    marginPct: 40,
+    packCost: 0.60,
+    showOriginalPrice: true,
+    adminPin: "2026"
+  },
+  products: [
+    {
+      id: "sg-01",
+      name: "Color Bloom Liquid Blush",
+      brand: "SHEGLAM",
+      category: "Rostro",
+      availability: "inmediata",
+      sheinPrice: 5.06,
+      shipCost: 1.80,
+      shades: ["Pink Slip", "Love Cake", "Devoted", "Risky Business"],
+      badge: "Top Viral",
+      desc: "Rubor líquido viral con aplicador en esponja, textura gel-crema súper pigmentada que se difumina sin dejar parches.",
+      image: "./img/01-color-bloom-blush.webp",
+      sourceUrl: "https://www.sheglam.com/product/Color-Bloom-Liquid-Blush-Pink-Slip-10704919172992320"
+    },
+    {
+      id: "sg-02",
+      name: "Good Grip Hydrating Primer",
+      brand: "SHEGLAM",
+      category: "Rostro",
+      availability: "encargo",
+      sheinPrice: 10.02,
+      shipCost: 2.30,
+      shades: ["Original 45ml"],
+      badge: "Favorito",
+      desc: "Prebase hidratante en gel sin siliconas con efecto adherente que fija el maquillaje todo el día dejando la piel fresca y luminosa.",
+      image: "./img/02-good-grip-primer.webp",
+      sourceUrl: "https://www.sheglam.com/product/Good-Grip-Hydrating-Primer-8254238163109"
+    },
+    {
+      id: "sg-03",
+      name: "Lock'd In Setting Spray",
+      brand: "SHEGLAM",
+      category: "Rostro",
+      availability: "encargo",
+      sheinPrice: 7.01,
+      shipCost: 2.20,
+      shades: ["Natural Finish"],
+      badge: "Larga duración",
+      desc: "Spray fijador ultraligero de bruma fina que sella bases y polvos resistiendo calor y humedad sin resecar.",
+      image: "./img/03-lockd-in-setting-spray.webp",
+      sourceUrl: "https://www.sheglam.com/product/Lock'd%20In%20Setting%20Spray-8245628960933"
+    },
+    {
+      id: "sg-04",
+      name: "Camera On Blurring Powder Balm",
+      brand: "SHEGLAM",
+      category: "Rostro",
+      availability: "encargo",
+      sheinPrice: 4.82,
+      shipCost: 1.70,
+      shades: ["Translucent", "Light Neutral"],
+      badge: "Efecto filtro",
+      desc: "Bálsamo-polvo sellador con efecto difuminador de poros y control de brillo instantáneo ideal para retoques en cartera.",
+      image: "./img/04-camera-on-powder-balm.webp",
+      sourceUrl: "https://www.sheglam.com/product/Camera-On-Blurring-Setting-Powder-Balm-13354469784012736"
+    },
+    {
+      id: "sg-05",
+      name: "Jelly Wow Hydrating Lip Oil",
+      brand: "SHEGLAM",
+      category: "Labios",
+      availability: "inmediata",
+      sheinPrice: 4.89,
+      shipCost: 1.50,
+      shades: ["Berry Involved", "Peachy", "Crystal Glaze"],
+      badge: "Brillo espejo",
+      desc: "Aceite labial hidratante con brillo jugoso no pegajoso y toque de color modulable para el look Clean Girl diario.",
+      image: "./img/05-jelly-wow-lip-oil.webp",
+      sourceUrl: "https://www.sheglam.com/product/Jelly-Wow-Hydrating-Lip-Oil-Berry-Involved-8612487037093"
+    },
+    {
+      id: "sg-06",
+      name: "So Lippy Lip Liner Set",
+      brand: "SHEGLAM",
+      category: "Labios",
+      availability: "encargo",
+      sheinPrice: 4.28,
+      shipCost: 1.60,
+      shades: ["Au Naturel (Set)"],
+      badge: "Combo Labios",
+      desc: "Set de delineadores de labios cremosos en tonos nude universales para perfilar, dar volumen y prolongar cualquier gloss.",
+      image: "./img/06-so-lippy-liner-set.webp",
+      sourceUrl: "https://www.sheglam.com/product/So-Lippy-Lip-Liner-Set-Au-Naturel-8166744031397"
+    },
+    {
+      id: "sg-07",
+      name: "Lip Dazzler Glitter Kit",
+      brand: "SHEGLAM",
+      category: "Labios",
+      availability: "encargo",
+      sheinPrice: 8.02,
+      shipCost: 1.90,
+      shades: ["Center Stage", "Final Act"],
+      badge: "Tendencia",
+      desc: "Kit labial con acabado glitter multidimensional de alto impacto, sellador líquido y aplicador de precisión para eventos.",
+      image: "./img/07-lip-dazzler-glitter-kit.webp",
+      sourceUrl: "https://www.sheglam.com/product/Lip-Dazzler-Glitter-Kit-Center-Stage-8255555436709"
+    },
+    {
+      id: "sg-08",
+      name: "Lashlighter Up & Out Mascara",
+      brand: "SHEGLAM",
+      category: "Ojos",
+      availability: "encargo",
+      sheinPrice: 4.51,
+      shipCost: 1.60,
+      shades: ["Jet Black"],
+      badge: "Volumen",
+      desc: "Máscara de pestañas de cepillo curvo que eleva, separa y alarga desde la raíz sin dejar grumos ni manchar el párpado.",
+      image: "./img/08-lashlighter-mascara.webp",
+      sourceUrl: "https://www.sheglam.com/product/Lashlighter-Up-Out-Mascara-11508505208931776"
+    },
+    {
+      id: "sg-09",
+      name: "Keep It Brow Gel",
+      brand: "SHEGLAM",
+      category: "Ojos",
+      availability: "inmediata",
+      sheinPrice: 3.43,
+      shipCost: 1.40,
+      shades: ["Transparente"],
+      badge: "Esencial",
+      desc: "Gel fijador transparente de cejas con efecto laminado natural, resistente al sudor y cero residuos blancos.",
+      image: "./img/09-keep-it-brow-gel.webp",
+      sourceUrl: "https://www.sheglam.com/product/Keep-It-Brow-Gel-7883903107237"
+    },
+    {
+      id: "sg-10",
+      name: "Glam 101 Face Brush Set + Bag",
+      brand: "SHEGLAM",
+      category: "Herramientas",
+      availability: "encargo",
+      sheinPrice: 11.02,
+      shipCost: 2.60,
+      shades: ["Set Completo + Estuche"],
+      badge: "Regalo ideal",
+      desc: "Set esencial de brochas sintéticas ultrasuaves para base, rubor, contorno y polvo con estuche organizador de viaje.",
+      image: "./img/10-glam-101-brush-set.webp",
+      sourceUrl: "https://www.sheglam.com/product/Glam-101-Face-Essentials-Brush-Set-With-Bag-6965389328549"
+    }
+  ]
+};

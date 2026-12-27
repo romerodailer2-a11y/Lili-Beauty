@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osba Beauty · Catálogo Oficial SHEGLAM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EO%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Catálogo interactivo de maquillaje original SHEGLAM con precios transparentes, entrega inmediata, pedidos por encargo y envíos MRW.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8FC;
+      --bg-subtle: #F2ECF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F9F6FD;
+      --ink: #111113;
+      --ink-secondary: #474452;
+      --ink-muted: #625D6E;
+      --border: rgba(17, 17, 19, 0.09);
+      --border-strong: rgba(17, 17, 19, 0.18);
+      --accent: #C2186A;
+      --accent-hover: #A31358;
+      --accent-soft: rgba(194, 24, 106, 0.08);
+      --lilac: #7E3AF2;
+      --lilac-soft: rgba(126, 58, 242, 0.09);
+      --signal-ok: #15803D;
+      --signal-warn: #B45309;
+      --shadow-xs: 0 1px 2px rgba(20, 20, 22, 0.04);
+      --shadow-sm: 0 4px 16px rgba(20, 20, 22, 0.05), 0 1px 3px rgba(20, 20, 22, 0.03);
+      --shadow-lg: 0 24px 48px rgba(20, 20, 22, 0.16), 0 4px 12px rgba(20, 20, 22, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+    button, a, input, select, textarea, label { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Announcement Banner (Kibo-UI Editorial Style) */
+    .announcement {
+      background: #111113;
+      color: #F4F0FA;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 8px 16px;
+      line-height: 1.4;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 252, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .brand-info { min-width: 0; }
+    .brand-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(20, 20, 22, 0.3); box-shadow: var(--shadow-xs); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .btn-dark:hover { background: #27272A; border-color: #27272A; color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+    .btn-sm { font-size: 12px; padding: 6px 12px; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-secondary); }
+    .btn-ghost:hover { background: rgba(20, 20, 22, 0.05); border-color: transparent; color: var(--ink); box-shadow: none; transform: none; }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Editorial Compact Hero */
+    .hero {
+      position: relative;
+      padding: 36px 0 26px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 45% 55% at 88% 15%, rgba(126, 58, 242, 0.07), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 15% 10%, rgba(194, 24, 106, 0.06), transparent 70%),
+        linear-gradient(to right, rgba(17, 17, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 19, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 10%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 10%, #000 35%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .dot-lilac { background: var(--lilac); }
+    .dot-ok { background: var(--signal-ok); }
+    .dot-warn { background: var(--signal-warn); }
+
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+    }
+
+    .transparency-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+    .formula-line {
+      margin: 8px 0 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    /* Catalog Controls */
+    .controls-section {
+      padding: 20px 0 12px;
+    }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 36px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 13px;
+    }
+    .search-clear.is-shown { display: grid; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-clean {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .filter-rail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chip-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .chip.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .chip-avail.is-active {
+      background: var(--lilac);
+      border-color: var(--lilac);
+      color: #FFFFFF;
+    }
+
+    .catalog-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Product Grid (Unified Neutral Surface, Zero AI Slop) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 84px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.4s var(--ease-out) both;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.45s var(--ease-out);
+    }
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .badge-float {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+    }
+    .badge-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--lilac-soft);
+      border: 1px solid rgba(126, 58, 242, 0.16);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--lilac);
+      font-weight: 500;
+    }
+
+    .product-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .product-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+    .product-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .price-panel {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-origin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .price-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-final {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .price-deposit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .card-actions .btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      min-height: 36px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    /* Floating Mobile Cart Bar */
+    .mobile-cart-bar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      background: #141416;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transform: translateY(120px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s var(--ease-out), opacity 0.25s ease;
+    }
+    .mobile-cart-bar.is-shown {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Overlay & Drawers / Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 20, 22, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(460px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .drawer.is-open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .drawer-foot {
+      padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+      flex-shrink: 0;
+    }
+
+    /* Product Detail Modal (Bottom Sheet on Mobile) */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 95;
+      width: min(760px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -46%) scale(0.97);
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+    }
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      overflow-y: auto;
+    }
+    .modal-photo {
+      background: #FFFFFF;
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+    }
+    .modal-photo img {
+      max-width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+    }
+    .modal-info {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .shade-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .shade-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .shade-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .breakdown-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: var(--ink-secondary);
+    }
+    .breakdown-row strong { font-family: var(--font-mono); color: var(--ink); font-weight: 600; }
+    .breakdown-row.is-total {
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+
+    /* Cart Items */
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-thumb {
+      width: 64px;
+      height: 76px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      object-fit: contain;
+      padding: 4px;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .qty-stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Form Controls (Checkout) */
+    .form-grid { display: grid; gap: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      z-index: 120;
+      background: #141416;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-out);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+    }
+    .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 9px 14px; gap: 8px; }
+      .container { padding: 0 14px; }
+      .brand-name { font-size: 15px; }
+      .brand-sub { display: none; }
+      .hero { padding: 24px 0 20px; }
+      .hero h1 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+      .transparency-box { padding: 14px 15px; }
+
+      /* Clean 2-column SHEIN / Sephora mobile storefront grid */
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .product-media { padding: 10px; }
+      .product-body { padding: 10px 10px 11px; gap: 6px; }
+      .product-title { font-size: 13px; }
+      .price-origin-row { font-size: 10px; }
+      .price-final { font-size: 18px; }
+      .price-deposit { font-size: 10px; }
+      .badge-float { top: 7px; left: 7px; padding: 3px 7px; font-size: 9.5px; }
+      .badge-tag { display: none; }
+      .card-actions { grid-template-columns: 1fr; }
+      .card-actions .btn-detail-card { display: none; }
+
+      /* Bottom-sheet product modal on phone */
+      .modal {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 90vh;
+        border-radius: 22px 22px 0 0;
+        transform: translateY(102%);
+      }
+      .modal.is-open {
+        transform: translateY(0);
+      }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-photo {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        min-height: 210px;
+        padding: 16px;
+      }
+      .modal-photo img { max-height: 220px; }
+      .modal-info { padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 681px) {
+      .mobile-cart-bar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement" id="announcementBar">Cierre de lote SHEGLAM: Viernes 6:00 p. m. · Envíos MRW Cobro a Destino</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brandLink">
+        <span class="brand-mark" id="brandMark" aria-hidden="true">O</span>
+        <span class="brand-info">
+          <span class="brand-name" id="brandName">Osba Beauty</span>
+          <span class="brand-sub">SHEGLAM Oficial · Venezuela</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-dark btn-sm" id="openCartBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Carrito
+          <span class="cart-count" id="cartCountTop">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Catálogo Interactivo · Precios Transparentes</span>
+            <h1>Maquillaje viral <em>SHEGLAM</em>, puesto en tu mano sin complicaciones.</h1>
+            <p class="hero-sub" id="heroTagline">Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata</p>
+          </div>
+
+          <aside class="transparency-box" aria-label="Modelo de precio transparente">
+            <span class="mono-label">Transparencia Total · Modelo Encargo</span>
+            <p class="formula-line">Ves el precio oficial de SHEGLAM + envío aéreo y gestión incluidos en el precio final.</p>
+            <div class="trust-pills">
+              <span class="pill"><span class="dot dot-ok"></span>100% Original</span>
+              <span class="pill"><span class="dot"></span>Abono 50% Encargo</span>
+              <span class="pill"><span class="dot dot-lilac"></span>MRW · Zoom · Delivery</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-section">
+      <div class="container">
+        <div class="controls-top">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Buscar rubor, lip oil, primer, brochas..." aria-label="Buscar productos">
+            <button type="button" id="searchClear" class="search-clear" aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+
+          <div class="controls-right">
+            <select id="sortSelect" class="select-clean" aria-label="Ordenar productos">
+              <option value="featured">Orden: Destacados</option>
+              <option value="price-asc">Precio: Menor a mayor</option>
+              <option value="price-desc">Precio: Mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-rail">
+          <div class="chip-strip" id="categoryChips" role="group" aria-label="Filtrar por categoría"></div>
+          <div class="chip-strip" id="availChips" role="group" aria-label="Filtrar por disponibilidad">
+            <button type="button" class="chip chip-avail is-active" data-avail="all">Todos</button>
+            <button type="button" class="chip chip-avail" data-avail="inmediata">Entrega Inmediata</button>
+            <button type="button" class="chip chip-avail" data-avail="encargo">Por Encargo (50%)</button>
+          </div>
+        </div>
+
+        <div class="catalog-meta-bar">
+          <span id="resultsCount">10 productos disponibles</span>
+          <span class="mono-label">Toca un producto para ver desglose y tonos</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:var(--ink);" id="footerStoreName">Osba Beauty</strong>
+          <span style="margin:0 8px;">&middot;</span>
+          Pedidos directos por WhatsApp <span id="footerWhatsapp" style="font-family:var(--font-mono);">+58 412-6289001</span>
+        </div>
+        <div class="mono-label">Envíos nacionales MRW · Zoom · Tealca</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Bar -->
+  <button type="button" class="mobile-cart-bar" id="mobileCartBar">
+    <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;">
+      <span class="cart-count" id="mobileCartCount">0</span>
+      Ver mi carrito
+    </span>
+    <span style="font-family:var(--font-mono);font-size:13px;font-weight:600;" id="mobileCartTotal">$0.00 &rarr;</span>
+  </button>
+
+  <!-- Shared Backdrop Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Product Detail Modal / Bottom Sheet -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <div class="drawer-head">
+      <span class="mono-label" id="modalCategory">SHEGLAM · Rostro</span>
+      <button type="button" class="icon-close" id="closeProductModal" aria-label="Cerrar detalle">&times;</button>
+    </div>
+    <div class="modal-grid" id="productModalContent"></div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title" id="cartDrawerTitle">Tu Carrito</h2>
+        <span class="mono-label">Cierre directo por WhatsApp</span>
+      </div>
+      <button type="button" class="icon-close" id="closeCartDrawer" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-foot" id="cartDrawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="dot dot-ok"></span>
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <script src="./data/productos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_DATA_KEY = 'osba_beauty_catalog_override_v1';
+      const STORAGE_CART_KEY = 'osba_beauty_cart_v1';
+
+      /* ---------- 1. State Initialization ---------- */
+      const defaultData = JSON.parse(JSON.stringify(window.OSBA_CATALOG_DATA || {
+        store: {
+          name: 'Osba Beauty',
+          tagline: 'Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata',
+          whatsapp: '584126289001',
+          whatsappDisplay: '+58 412-6289001',
+          batchNotice: 'Cierre de lote SHEGLAM: Viernes 6:00 p. m. · Envíos MRW Cobro a Destino',
+          marginPct: 40,
+          packCost: 0.60,
+          showOriginalPrice: true,
+          adminPin: '2026'
+        },
+        products: []
+      }));
+
+      let state = loadCatalogState();
+      let cart = loadCart();
+      let activeCategory = 'Todos';
+      let activeAvail = 'all';
+      let searchTerm = '';
+      let sortMode = 'featured';
+
+      function loadCatalogState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_DATA_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.store && Array.isArray(parsed.products)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+
+      function loadCart() {
+        try {
+          const saved = localStorage.getItem(STORAGE_CART_KEY);
+          return saved ? JSON.parse(saved) : [];
+        } catch (e) { return []; }
+      }
+
+      function saveCart() {
+        try { localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart)); } catch (e) {}
+      }
+
+      /* ---------- 2. Pricing Math (Opción B Transparente) ---------- */
+      function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+      function fmtUSD(n) { return '$' + Number(n || 0).toFixed(2); }
+
+      function computePricing(prod) {
+        const shein = Number(prod.sheinPrice || 0);
+        const ship = Number(prod.shipCost || 0);
+        const pack = Number(state.store.packCost || 0);
+        const margin = Math.min(75, Math.max(5, Number(state.store.marginPct || 40)));
+        const logistics = round2(ship + pack);
+        const landed = round2(shein + logistics);
+        const finalPrice = prod.customPrice && Number(prod.customPrice) > 0
+          ? round2(Number(prod.customPrice))
+          : round2(landed / (1 - margin / 100));
+        const serviceFee = round2(Math.max(0, finalPrice - landed));
+        const deposit = round2(finalPrice / 2);
+        return { shein, ship, pack, logistics, landed, serviceFee, finalPrice, deposit };
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ---------- 3. Toast ---------- */
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toastMsg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.add('is-shown');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 2600);
+      }
+
+      /* ---------- 4. Store Header & Branding Sync ---------- */
+      function renderStoreMeta() {
+        const s = state.store;
+        document.title = `${s.name} · Catálogo Oficial SHEGLAM`;
+        document.getElementById('announcementBar').textContent = s.batchNotice;
+        document.getElementById('brandName').textContent = s.name;
+        document.getElementById('brandMark').textContent = (s.name || 'O').trim().charAt(0).toUpperCase();
+        document.getElementById('heroTagline').textContent = s.tagline;
+        document.getElementById('footerStoreName').textContent = s.name;
+        document.getElementById('footerWhatsapp').textContent = s.whatsappDisplay || `+${s.whatsapp}`;
+      }
+
+      /* ---------- 5. Categories & Product Grid ---------- */
+      function renderCategories() {
+        const cats = ['Todos', ...Array.from(new Set(state.products.map(p => p.category).filter(Boolean)))];
+        if (!cats.includes(activeCategory)) activeCategory = 'Todos';
+        const wrap = document.getElementById('categoryChips');
+        wrap.innerHTML = cats.map(c =>
+          `<button type="button" class="chip ${c === activeCategory ? 'is-active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join('');
+        wrap.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderCategories();
+            renderProducts();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        let list = state.products.slice();
+        if (activeCategory !== 'Todos') {
+          list = list.filter(p => p.category === activeCategory);
+        }
+        if (activeAvail !== 'all') {
+          list = list.filter(p => p.availability === activeAvail);
+        }
+        if (searchTerm.trim()) {
+          const q = searchTerm.trim().toLowerCase();
+          list = list.filter(p =>
+            (p.name || '').toLowerCase().includes(q) ||
+            (p.category || '').toLowerCase().includes(q) ||
+            (p.desc || '').toLowerCase().includes(q) ||
+            (p.shades || []).join(' ').toLowerCase().includes(q)
+          );
+        }
+        if (sortMode === 'price-asc') {
+          list.sort((a, b) => computePricing(a).finalPrice - computePricing(b).finalPrice);
+        } else if (sortMode === 'price-desc') {
+          list.sort((a, b) => computePricing(b).finalPrice - computePricing(a).finalPrice);
+        }
+        return list;
+      }
+
+      function renderProducts() {
+        const list = getFilteredProducts();
+        const grid = document.getElementById('productGrid');
+        document.getElementById('resultsCount').textContent =
+          `${list.length} ${list.length === 1 ? 'producto' : 'productos'} disponibles`;
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <p style="margin:0 0 12px;font-weight:600;color:var(--ink);">No encontramos productos con ese filtro.</p>
+              <button type="button" class="btn btn-sm" id="clearFiltersBtn">Ver todo el catálogo</button>
+            </div>`;
+          document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+            activeCategory = 'Todos';
+            activeAvail = 'all';
+            searchTerm = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').classList.remove('is-shown');
+            document.querySelectorAll('.chip-avail').forEach(b => b.classList.toggle('is-active', b.dataset.avail === 'all'));
+            renderCategories();
+            renderProducts();
+          });
+          return;
+        }
+
+        const showOrigin = !!state.store.showOriginalPrice;
+        grid.innerHTML = list.map((p, idx) => {
+          const pr = computePricing(p);
+          const isImmediate = p.availability === 'inmediata';
+          const availLabel = isImmediate ? 'Inmediata' : 'Encargo 50%';
+          const dotCls = isImmediate ? 'dot dot-ok' : 'dot';
+          return `
+            <article class="product-card" style="animation-delay:${Math.min(idx * 35, 280)}ms;">
+              <div class="product-media" data-open-id="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="Ver detalles de ${escapeHtml(p.name)}">
+                <span class="badge-float"><span class="${dotCls}"></span>${availLabel}</span>
+                ${p.badge ? `<span class="badge-tag">${escapeHtml(p.badge)}</span>` : ''}
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
+              </div>
+              <div class="product-body">
+                <span class="product-cat">${escapeHtml(p.brand || 'SHEGLAM')} &middot; ${escapeHtml(p.category)}</span>
+                <h2 class="product-title" data-open-id="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h2>
+
+                <div class="price-panel">
+                  ${showOrigin ? `
+                    <div class="price-origin-row">
+                      <span>SHEGLAM: ${fmtUSD(pr.shein)}</span>
+                      <span>+${fmtUSD(round2(pr.finalPrice - pr.shein))} envío/gest.</span>
+                    </div>` : ''}
+                  <div class="price-main-row">
+                    <span class="price-final">${fmtUSD(pr.finalPrice)}</span>
+                    <span class="price-deposit">${isImmediate ? 'Stock hoy' : `Abono ${fmtUSD(pr.deposit)}`}</span>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" class="btn btn-dark" data-quick-add="${escapeHtml(p.id)}">+ Agregar</button>
+                  <button type="button" class="btn btn-detail-card" data-open-id="${escapeHtml(p.id)}">Detalle</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => openProductModal(el.dataset.openId));
+          el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProductModal(el.dataset.openId);
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-quick-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prod = state.products.find(x => x.id === btn.dataset.quickAdd);
+            if (!prod) return;
+            if ((prod.shades || []).length > 1) {
+              openProductModal(prod.id);
+            } else {
+              addToCart(prod.id, (prod.shades && prod.shades[0]) || 'Único', 1);
+            }
+          });
+        });
+      }
+
+      /* ---------- 6. Modal & Drawer Management ---------- */
+      const overlay = document.getElementById('overlay');
+      const productModal = document.getElementById('productModal');
+      const cartDrawer = document.getElementById('cartDrawer');
+
+      function closeAllOverlays() {
+        overlay.classList.remove('is-open');
+        productModal.classList.remove('is-open');
+        cartDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      overlay.addEventListener('click', closeAllOverlays);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllOverlays(); });
+
+      /* ---------- 7. Product Detail Modal ---------- */
+      function openProductModal(productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        closeAllOverlays();
+        const pr = computePricing(p);
+        const shades = (p.shades && p.shades.length) ? p.shades : ['Único'];
+        let selectedShade = shades[0];
+        let qty = 1;
+        const isImmediate = p.availability === 'inmediata';
+
+        document.getElementById('modalCategory').textContent =
+          `${p.brand || 'SHEGLAM'} · ${p.category} · ${isImmediate ? 'Entrega Inmediata' : 'Por Encargo (12–18 días)'}`;
+
+        const content = document.getElementById('productModalContent');
+        content.innerHTML = `
+          <div class="modal-photo">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}">
+          </div>
+          <div class="modal-info">
+            <div>
+              <h2 id="modalTitle" style="margin:0 0 6px;font-family:var(--font-display);font-size:23px;line-height:1.15;">${escapeHtml(p.name)}</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">${escapeHtml(p.desc || '')}</p>
+            </div>
+
+            <div>
+              <span class="mono-label" style="display:block;margin-bottom:7px;">Tono / Variante</span>
+              <div class="shade-grid" id="modalShades">
+                ${shades.map((sh, i) => `<button type="button" class="shade-btn ${i === 0 ? 'is-active' : ''}" data-shade="${escapeHtml(sh)}">${escapeHtml(sh)}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="breakdown-box">
+              ${state.store.showOriginalPrice ? `
+                <div class="breakdown-row">
+                  <span>Precio oficial SHEGLAM</span>
+                  <strong>${fmtUSD(pr.shein)}</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Envío aéreo internacional + empaque</span>
+                  <strong>${fmtUSD(pr.logistics)}</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Gestión y garantía ${escapeHtml(state.store.name)}</span>
+                  <strong>${fmtUSD(pr.serviceFee)}</strong>
+                </div>` : ''}
+              <div class="breakdown-row is-total">
+                <span>Precio final en tu mano</span>
+                <strong>${fmtUSD(pr.finalPrice)} USD</strong>
+              </div>
+              <div class="breakdown-row" style="color:var(--accent);font-weight:600;">
+                <span>${isImmediate ? 'Disponibilidad inmediata hoy' : 'Abono inicial para encargar (50%)'}</span>
+                <strong style="color:var(--accent);">${isImmediate ? fmtUSD(pr.finalPrice) : fmtUSD(pr.deposit)}</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="qty-stepper" aria-label="Cantidad">
+                <button type="button" id="mQtyMinus" aria-label="Restar">&minus;</button>
+                <span id="mQtyVal">1</span>
+                <button type="button" id="mQtyPlus" aria-label="Sumar">+</button>
+              </div>
+              <button type="button" class="btn btn-accent" id="mAddBtn" style="flex:1;min-height:44px;">
+                Agregar &middot; ${fmtUSD(pr.finalPrice)}
+              </button>
+            </div>
+
+            ${p.sourceUrl ? `
+              <a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-decoration:underline;">
+                Ver referencia oficial en SHEGLAM &nearr;
+              </a>` : ''}
+          </div>
+        `;
+
+        content.querySelectorAll('[data-shade]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedShade = btn.dataset.shade;
+            content.querySelectorAll('[data-shade]').forEach(b => b.classList.toggle('is-active', b === btn));
+          });
+        });
+
+        const qtyValEl = document.getElementById('mQtyVal');
+        const addBtn = document.getElementById('mAddBtn');
+        function syncModalQty() {
+          qtyValEl.textContent = String(qty);
+          addBtn.textContent = `Agregar · ${fmtUSD(pr.finalPrice * qty)}`;
+        }
+        document.getElementById('mQtyMinus').addEventListener('click', () => { if (qty > 1) { qty--; syncModalQty(); } });
+        document.getElementById('mQtyPlus').addEventListener('click', () => { if (qty < 20) { qty++; syncModalQty(); } });
+        addBtn.addEventListener('click', () => {
+          addToCart(p.id, selectedShade, qty);
+          closeAllOverlays();
+        });
+
+        overlay.classList.add('is-open');
+        productModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.getElementById('closeProductModal').addEventListener('click', closeAllOverlays);
+
+      /* ---------- 8. Cart Logic & WhatsApp Checkout ---------- */
+      function addToCart(productId, shade, qty) {
+        const existing = cart.find(i => i.productId === productId && i.shade === shade);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({ productId, shade, qty });
+        }
+        saveCart();
+        updateCartBadges();
+        showToast('Producto agregado al carrito');
+      }
+
+      function getCartSummary() {
+        let totalItems = 0, totalUSD = 0, payTodayUSD = 0, sheinBaseTotal = 0;
+        const enriched = [];
+        for (const item of cart) {
+          const prod = state.products.find(p => p.id === item.productId);
+          if (!prod) continue;
+          const pr = computePricing(prod);
+          const lineTotal = round2(pr.finalPrice * item.qty);
+          const lineToday = prod.availability === 'inmediata' ? lineTotal : round2(pr.deposit * item.qty);
+          totalItems += item.qty;
+          totalUSD = round2(totalUSD + lineTotal);
+          payTodayUSD = round2(payTodayUSD + lineToday);
+          sheinBaseTotal = round2(sheinBaseTotal + pr.shein * item.qty);
+          enriched.push({ ...item, prod, pr, lineTotal, lineToday });
+        }
+        return { enriched, totalItems, totalUSD, payTodayUSD, sheinBaseTotal };
+      }
+
+      function updateCartBadges() {
+        const { totalItems, totalUSD } = getCartSummary();
+        document.getElementById('cartCountTop').textContent = String(totalItems);
+        document.getElementById('mobileCartCount').textContent = String(totalItems);
+        document.getElementById('mobileCartTotal').innerHTML = `${fmtUSD(totalUSD)} &rarr;`;
+        document.getElementById('mobileCartBar').classList.toggle('is-shown', totalItems > 0);
+      }
+
+      function openCartDrawer() {
+        closeAllOverlays();
+        renderCartDrawer();
+        overlay.classList.add('is-open');
+        cartDrawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function buildWhatsAppMessage(customerName, customerCity, shippingMethod, paymentMethod) {
+        const { enriched, totalUSD, payTodayUSD } = getCartSummary();
+        const EMOJI = {
+          sparkle: String.fromCodePoint(0x2728),
+          bag: String.fromCodePoint(0x1F6CD, 0xFE0F),
+          box: String.fromCodePoint(0x1F4E6),
+          card: String.fromCodePoint(0x1F4B3),
+          user: String.fromCodePoint(0x1F464),
+          pin: String.fromCodePoint(0x1F4CD),
+          heart: String.fromCodePoint(0x1F496)
+        };
+        const lines = [
+          `¡Hola ${state.store.name}! ${EMOJI.sparkle}`,
+          `Quiero confirmar este pedido desde tu catálogo web ${EMOJI.bag}`,
+          ''
+        ];
+        enriched.forEach((item, i) => {
+          const tag = item.prod.availability === 'inmediata' ? 'Entrega Inmediata' : 'Por Encargo';
+          const unitPart = item.qty > 1 ? ` · ${fmtUSD(item.pr.finalPrice)} c/u` : '';
+          lines.push(`${i + 1}. *${item.prod.name}* (${item.shade}) x${item.qty}`);
+          lines.push(`• ${tag}${unitPart} · Subtotal: *${fmtUSD(item.lineTotal)}*`);
+          lines.push('');
+        });
+        lines.push('──────────────────');
+        lines.push(`*Total del pedido:* ${fmtUSD(totalUSD)} USD`);
+        lines.push(`*Monto para confirmar hoy:* ${fmtUSD(payTodayUSD)} USD`);
+        lines.push(`${EMOJI.box} *Entrega:* ${shippingMethod}`);
+        lines.push(`${EMOJI.card} *Pago preferido:* ${paymentMethod}`);
+        if (customerName) lines.push(`${EMOJI.user} *Nombre:* ${customerName}`);
+        if (customerCity) lines.push(`${EMOJI.pin} *Ciudad / Agencia:* ${customerCity}`);
+        lines.push('');
+        lines.push(`Quedo atenta a los datos de pago para confirmar ${EMOJI.heart}`);
+        return lines.join('\n');
+      }
+
+      function renderCartDrawer() {
+        const { enriched, totalItems, totalUSD, payTodayUSD } = getCartSummary();
+        const body = document.getElementById('cartDrawerBody');
+        const foot = document.getElementById('cartDrawerFoot');
+
+        if (!enriched.length) {
+          body.innerHTML = `
+            <div style="text-align:center;padding:48px 16px;color:var(--ink-secondary);">
+              <p style="margin:0 0 8px;font-weight:700;color:var(--ink);font-size:16px;">Tu carrito está vacío</p>
+              <p style="margin:0 0 18px;font-size:13.5px;">Agrega tus favoritos de SHEGLAM para armar tu pedido y enviarlo en 1 toque a WhatsApp.</p>
+              <button type="button" class="btn btn-dark" id="emptyContinueBtn">Explorar catálogo</button>
+            </div>`;
+          foot.innerHTML = '';
+          document.getElementById('emptyContinueBtn').addEventListener('click', closeAllOverlays);
+          return;
+        }
+
+        body.innerHTML = `
+          <div>
+            ${enriched.map((item, idx) => `
+              <div class="cart-item">
+                <img class="cart-thumb" src="${escapeHtml(item.prod.image)}" alt="${escapeHtml(item.prod.name)}">
+                <div>
+                  <div style="display:flex;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:13.5px;line-height:1.3;">${escapeHtml(item.prod.name)}</strong>
+                    <button type="button" class="btn-ghost" data-remove-idx="${idx}" aria-label="Quitar producto" style="padding:2px 6px;border-radius:6px;cursor:pointer;font-size:15px;">&times;</button>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin:3px 0 8px;">
+                    Tono: ${escapeHtml(item.shade)} &middot; ${item.prod.availability === 'inmediata' ? 'Inmediata' : 'Encargo 50%'}
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="qty-stepper">
+                      <button type="button" data-qty-delta="-1" data-qty-idx="${idx}" aria-label="Disminuir">&minus;</button>
+                      <span>${item.qty}</span>
+                      <button type="button" data-qty-delta="1" data-qty-idx="${idx}" aria-label="Aumentar">+</button>
+                    </div>
+                    <strong style="font-family:var(--font-mono);font-size:13.5px;">${fmtUSD(item.lineTotal)}</strong>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="form-grid" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+            <span class="mono-label">Datos para tu despacho</span>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cName">Tu nombre</label>
+                <input type="text" id="cName" placeholder="Ej. María Pérez">
+              </div>
+              <div class="field">
+                <label for="cCity">Ciudad / Agencia MRW</label>
+                <input type="text" id="cCity" placeholder="Ej. Valencia · MRW Centro">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cShip">Envío</label>
+                <select id="cShip">
+                  <option>MRW Cobro a Destino</option>
+                  <option>Zoom Cobro a Destino</option>
+                  <option>Tealca Cobro a Destino</option>
+                  <option>Delivery Local / Retiro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cPay">Pago preferido</label>
+                <select id="cPay">
+                  <option>Pago Móvil</option>
+                  <option>Binance USDT</option>
+                  <option>Zelle</option>
+                  <option>Efectivo USD</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+
+        foot.innerHTML = `
+          <div class="breakdown-box" style="margin-bottom:12px;background:#FFFFFF;">
+            <div class="breakdown-row">
+              <span>Total pedido (${totalItems} und.)</span>
+              <strong>${fmtUSD(totalUSD)} USD</strong>
+            </div>
+            <div class="breakdown-row" style="color:var(--accent);font-weight:700;">
+              <span>Monto para confirmar hoy</span>
+              <strong style="color:var(--accent);">${fmtUSD(payTodayUSD)} USD</strong>
+            </div>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="btn btn-accent" id="sendWaBtn" style="width:100%;min-height:46px;font-size:14px;">
+              Enviar Pedido por WhatsApp &rarr;
+            </button>
+            <button type="button" class="btn btn-sm" id="copyOrderBtn" style="width:100%;">
+              Copiar resumen del pedido
+            </button>
+          </div>
+        `;
+
+        body.querySelectorAll('[data-remove-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cart.splice(Number(btn.dataset.removeIdx), 1);
+            saveCart(); updateCartBadges(); renderCartDrawer();
+          });
+        });
+        body.querySelectorAll('[data-qty-delta]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.qtyIdx);
+            const delta = Number(btn.dataset.qtyDelta);
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart(); updateCartBadges(); renderCartDrawer();
+          });
+        });
+
+        document.getElementById('sendWaBtn').addEventListener('click', () => {
+          const msg = buildWhatsAppMessage(
+            document.getElementById('cName').value.trim(),
+            document.getElementById('cCity').value.trim(),
+            document.getElementById('cShip').value,
+            document.getElementById('cPay').value
+          );
+          const phone = String(state.store.whatsapp || '584126289001').replace(/\D/g, '');
+          // Usar api.whatsapp.com/send directo evita que el redireccionador wa.me corrompa los emojis UTF-8
+          const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('copyOrderBtn').addEventListener('click', () => {
+          const msg = buildWhatsAppMessage(
+            document.getElementById('cName').value.trim(),
+            document.getElementById('cCity').value.trim(),
+            document.getElementById('cShip').value,
+            document.getElementById('cPay').value
+          );
+          copyToClipboard(msg, 'Resumen de pedido copiado');
+        });
+      }
+
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('mobileCartBar').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartDrawer').addEventListener('click', closeAllOverlays);
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(msg);
+        } catch (e) {
+          showToast('Selecciona el texto y cópialo manualmente');
+        }
+      }
+
+      /* ---------- 10. Search, Avail & Sort Listeners ---------- */
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value;
+        searchClear.classList.toggle('is-shown', searchTerm.length > 0);
+        renderProducts();
+      });
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchTerm = '';
+        searchClear.classList.remove('is-shown');
+        renderProducts();
+      });
+
+      document.querySelectorAll('.chip-avail').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAvail = btn.dataset.avail;
+          document.querySelectorAll('.chip-avail').forEach(b => b.classList.toggle('is-active', b === btn));
+          renderProducts();
+        });
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        sortMode = e.target.value;
+        renderProducts();
+      });
+
+      /* ---------- Init ---------- */
+      renderStoreMeta();
+      renderCategories();
+      renderProducts();
+      updateCartBadges();
+    })();
+  </script>
+</body>
+</html>

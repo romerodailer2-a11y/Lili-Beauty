@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin · Osba Beauty</title>
+  <meta name="theme-color" content="#FAF8FC">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Osba Admin">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23F472B6'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ctext x='90' y='120' text-anchor='middle' font-family='Georgia,serif' font-size='96' font-weight='600' fill='%23F472B6'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8FC;
+      --bg-subtle: #F2ECF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F9F6FD;
+      --ink: #111113;
+      --ink-secondary: #474452;
+      --ink-muted: #625D6E;
+      --border: rgba(17, 17, 19, 0.09);
+      --border-strong: rgba(17, 17, 19, 0.18);
+      --accent: #C2186A;
+      --accent-hover: #A31358;
+      --accent-soft: rgba(194, 24, 106, 0.08);
+      --lilac: #7E3AF2;
+      --lilac-soft: rgba(126, 58, 242, 0.09);
+      --signal-ok: #15803D;
+      --signal-warn: #B45309;
+      --shadow-xs: 0 1px 2px rgba(20, 20, 22, 0.04);
+      --shadow-sm: 0 4px 16px rgba(20, 20, 22, 0.05), 0 1px 3px rgba(20, 20, 22, 0.03);
+      --shadow-lg: 0 24px 48px rgba(20, 20, 22, 0.16), 0 4px 12px rgba(20, 20, 22, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --bottom-nav-h: 66px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+    button, a, input, select, textarea, label { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Shared Utilities */
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .dot-ok { background: var(--signal-ok); }
+    .dot-warn { background: var(--signal-warn); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.16s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { border-color: rgba(20, 20, 22, 0.3); }
+    .btn:active { transform: scale(0.98); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .btn-dark:hover { background: #27272A; border-color: #27272A; color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+    .btn-sm { font-size: 12px; padding: 6px 12px; min-height: 34px; }
+    .btn-danger { color: var(--accent); border-color: rgba(159, 18, 57, 0.25); background: var(--surface); }
+    .btn-danger.is-armed { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    /* PIN Lock Screen */
+    .lock-screen {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background-image:
+        radial-gradient(ellipse 50% 45% at 85% 15%, rgba(126, 58, 242, 0.08), transparent 70%),
+        radial-gradient(ellipse 45% 45% at 15% 85%, rgba(194, 24, 106, 0.07), transparent 70%),
+        linear-gradient(to right, rgba(17, 17, 19, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 19, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    .lock-card {
+      width: min(390px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .lock-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .lock-card h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+    }
+    .lock-card p {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .pin-input-lg {
+      width: 100%;
+      height: 50px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.35em;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .pin-input-lg:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .lock-links {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* App Shell Layout (Desktop Sidebar + Mobile Bottom Nav) */
+    .app-shell {
+      display: none;
+      min-height: 100dvh;
+    }
+    .app-shell.is-unlocked {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .sidebar-nav {
+      display: grid;
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .side-btn:hover { background: var(--surface-muted); color: var(--ink); }
+    .side-btn.is-active {
+      background: var(--lilac-soft);
+      color: var(--lilac);
+      border-color: rgba(126, 58, 242, 0.18);
+    }
+    .side-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Main Workspace Column */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 252, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mobile-brand-mark {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Main View Area */
+    .view-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 22px 48px;
+      animation: fadeView 0.25s var(--ease-out);
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Unified Cards (Zero AI Slop) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-anchor {
+      background: #111113;
+      border-color: #111113;
+      color: #FFFFFF;
+    }
+    .card-anchor .mono-label { color: #A1A1AA; }
+
+    /* Bento KPI Grid on Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 4px;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .card-anchor .kpi-sub { color: #D4D4D8; }
+
+    /* Quick Action Grid (2x2 Thumb Grid) */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .quick-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .quick-tile:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+    .quick-tile:active { transform: scale(0.98); }
+    .quick-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+    .quick-tile-accent .quick-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .quick-title { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+    .quick-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+
+    /* Products Manager View */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 200px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 14px;
+      padding: 2px 0;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .prod-list {
+      display: grid;
+      gap: 10px;
+    }
+    .prod-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .prod-thumb {
+      width: 58px;
+      height: 68px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      object-fit: contain;
+      padding: 3px;
+    }
+    .prod-main { min-width: 0; }
+    .prod-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prod-pricing {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .prod-pricing strong { color: var(--ink); }
+    .prod-profit { color: var(--signal-ok); font-weight: 600; }
+
+    .avail-toggle {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .prod-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Forms */
+    .form-grid { display: grid; gap: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .live-preview-strip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .live-preview-strip span { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); text-transform: uppercase; }
+    .live-preview-strip strong { display: block; font-family: var(--font-mono); font-size: 14.5px; margin-top: 2px; }
+
+    /* Publish Status Box */
+    .gh-log {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: none;
+    }
+    .gh-log.is-shown { display: block; }
+
+    /* Floating Add FAB (Mobile Products View) */
+    .fab-add {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--bottom-nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .fab-add.is-shown { display: inline-flex; }
+
+    /* Fixed Bottom Navigation Bar (Mobile Thumb Zone) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .bnav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bnav-btn svg { width: 20px; height: 20px; }
+    .bnav-btn.is-active {
+      color: var(--lilac);
+      background: var(--lilac-soft);
+    }
+    .bnav-dot {
+      position: absolute;
+      top: 7px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal-warn);
+      display: none;
+    }
+    .bnav-dot.is-shown { display: block; }
+
+    /* Product Editor Bottom Sheet / Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 20, 22, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 90;
+      width: min(560px, calc(100vw - 28px));
+      max-height: calc(100dvh - 40px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -46%) scale(0.97);
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-out);
+    }
+    .sheet.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .sheet-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .sheet-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      z-index: 120;
+      background: #141416;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+    }
+    .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Mobile App Mode (<= 820px) */
+    @media (max-width: 820px) {
+      .app-shell.is-unlocked {
+        display: block;
+      }
+      .sidebar { display: none; }
+      .bottom-nav { display: grid; }
+      .mobile-brand-mark { display: grid; }
+      .topbar { padding: 9px 14px; }
+      .topbar-title { font-size: 17px; }
+      .status-pill-text { display: none; }
+      .view-container {
+        padding: 16px 14px calc(var(--bottom-nav-h) + 86px + env(safe-area-inset-bottom, 0px));
+      }
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-grid .span-7 { grid-column: span 2; }
+      .kpi-grid .span-5, .kpi-grid .span-4, .kpi-grid .span-6 { grid-column: span 1; }
+      .card { padding: 16px; }
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .quick-tile { padding: 14px; }
+
+      .prod-row {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .prod-thumb { width: 52px; height: 62px; }
+      .prod-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .form-row-2 { grid-template-columns: 1fr; }
+      .desktop-new-btn { display: none; }
+
+      .sheet {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 92dvh;
+        border-radius: 22px 22px 0 0;
+        transform: translateY(104%);
+      }
+      .sheet.is-open { transform: translateY(0); }
+      .toast { bottom: calc(var(--bottom-nav-h) + 16px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    @media (min-width: 821px) {
+      .fab-add { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PIN Lock Screen -->
+  <main class="lock-screen" id="lockScreen">
+    <section class="lock-card" aria-labelledby="lockTitle">
+      <div class="lock-mark" id="lockMark" aria-hidden="true">O</div>
+      <span class="mono-label">Panel Privado · Gestión Móvil</span>
+      <h1 id="lockTitle">Osba Beauty Admin</h1>
+      <p>Ingresa tu PIN para administrar productos, precios, WhatsApp y publicar en GitHub Pages.</p>
+      <form id="pinForm">
+        <label for="pinInput" class="mono-label" style="display:block;text-align:left;margin-bottom:6px;">PIN de acceso</label>
+        <input type="password" id="pinInput" class="pin-input-lg" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+        <button type="submit" class="btn btn-dark" style="width:100%;min-height:46px;font-size:14px;">Desbloquear Panel</button>
+      </form>
+      <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted);">PIN por defecto: <strong>2026</strong></p>
+      <div class="lock-links">
+        <a href="./index.html" class="btn btn-sm">Ver Catálogo</a>
+        <a href="./plan-de-negocio.html" class="btn btn-sm">Plan de Negocio</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unlocked Admin App Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Desktop Left Sidebar -->
+    <aside class="sidebar" aria-label="Menú de administración">
+      <div>
+        <div class="sidebar-brand">
+          <span class="brand-mark" id="sideMark" aria-hidden="true">O</span>
+          <div>
+            <span class="brand-name" id="sideName">Osba Beauty</span>
+            <span class="mono-label">Admin Studio</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="side-btn is-active" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Inicio
+          </button>
+          <button type="button" class="side-btn" data-nav="products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Productos
+          </button>
+          <button type="button" class="side-btn" data-nav="store">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Tienda
+          </button>
+          <button type="button" class="side-btn" data-nav="publish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Publicar
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <a href="./index.html" class="btn btn-sm" style="width:100%;">Ver Catálogo &nearr;</a>
+        <a href="./plan-de-negocio.html" class="btn btn-sm" style="width:100%;">Plan de Negocio</a>
+        <button type="button" class="btn btn-sm" id="sideLockBtn" style="width:100%;">Bloquear</button>
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="mobile-brand-mark" id="mobMark" aria-hidden="true">O</span>
+          <h1 class="topbar-title" id="viewHeading">Inicio</h1>
+          <span class="status-pill" id="syncBadge">
+            <span class="dot dot-ok" id="syncDot"></span>
+            <span class="status-pill-text" id="syncText">Al día</span>
+          </span>
+        </div>
+        <div class="topbar-right">
+          <a href="./index.html" class="btn btn-sm">Tienda &nearr;</a>
+          <button type="button" class="btn btn-sm" id="topLockBtn" aria-label="Bloquear panel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating + Nuevo Button (Shown on Products view) -->
+  <button type="button" class="fab-add" id="fabNewProduct">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Nuevo
+  </button>
+
+  <!-- Mobile Fixed One-Handed Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navegación principal móvil">
+    <button type="button" class="bnav-btn is-active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="products">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Productos</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="store">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Tienda</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="publish">
+      <span class="bnav-dot" id="publishDot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Publicar</span>
+    </button>
+  </nav>
+
+  <!-- Overlay + Add/Edit Product Bottom Sheet -->
+  <div class="overlay" id="overlay"></div>
+  <div class="sheet" id="productSheet" role="dialog" aria-modal="true" aria-label="Editor de producto">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Nuevo producto</h2>
+      <button type="button" class="icon-close" id="closeSheetBtn" aria-label="Cerrar editor">&times;</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="dot dot-ok"></span>
+    <span id="toastMsg">Guardado</span>
+  </div>
+
+  <script src="./data/productos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_DATA_KEY = 'osba_beauty_catalog_override_v1';
+      const STORAGE_GH_KEY = 'osba_beauty_gh_creds_v1'; // Local-only, NEVER exported to productos.js!
+      const SESSION_AUTH_KEY = 'osba_beauty_admin_unlocked';
+
+      const defaultData = JSON.parse(JSON.stringify(window.OSBA_CATALOG_DATA || {
+        store: {
+          name: 'Osba Beauty',
+          tagline: 'Maquillaje original SHEGLAM · Catálogo por encargo y entrega inmediata',
+          whatsapp: '584126289001',
+          whatsappDisplay: '+58 412-6289001',
+          batchNotice: 'Cierre de lote SHEGLAM: Viernes 6:00 p. m. · Envíos MRW Cobro a Destino',
+          marginPct: 40,
+          packCost: 0.60,
+          showOriginalPrice: true,
+          adminPin: '2026'
+        },
+        products: []
+      }));
+
+      let state = loadState();
+      let ghCreds = loadGhCreds();
+      let hasLocalOverride = !!localStorage.getItem(STORAGE_DATA_KEY);
+      let activeView = 'home';
+      let prodSearch = '';
+      let prodFilter = 'all';
+      let armedDeleteId = null;
+      let armedReset = false;
+      let uploadedDataUrl = '';
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_DATA_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.store && Array.isArray(parsed.products)) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+          hasLocalOverride = true;
+          syncBrandUI();
+        } catch (e) {
+          showToast('Memoria llena: exporta productos.js o usa rutas ./img/');
+        }
+      }
+
+      function loadGhCreds() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_GH_KEY) || '{}');
+        } catch (e) { return {}; }
+      }
+
+      function saveGhCreds(obj) {
+        ghCreds = obj;
+        try { localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+      function fmtUSD(n) { return '$' + Number(n || 0).toFixed(2); }
+
+      function computePricing(p, overrideMargin, overridePack) {
+        const shein = Number(p.sheinPrice || 0);
+        const ship = Number(p.shipCost || 0);
+        const pack = Number(overridePack !== undefined ? overridePack : (state.store.packCost || 0));
+        const margin = Math.min(75, Math.max(5, Number(overrideMargin !== undefined ? overrideMargin : (state.store.marginPct || 40))));
+        const logistics = round2(ship + pack);
+        const landed = round2(shein + logistics);
+        const finalPrice = p.customPrice && Number(p.customPrice) > 0
+          ? round2(Number(p.customPrice))
+          : round2(landed / (1 - margin / 100));
+        const profit = round2(Math.max(0, finalPrice - landed));
+        const deposit = round2(finalPrice / 2);
+        return { shein, ship, pack, logistics, landed, finalPrice, profit, deposit };
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      /* ---------- Toast ---------- */
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toastMsg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.add('is-shown');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 2600);
+      }
+
+      /* ---------- Brand & Sync Status ---------- */
+      function syncBrandUI() {
+        const name = state.store.name || 'Osba Beauty';
+        const initial = name.trim().charAt(0).toUpperCase() || 'O';
+        document.title = `Admin · ${name}`;
+        document.getElementById('lockTitle').textContent = `${name} Admin`;
+        document.getElementById('lockMark').textContent = initial;
+        document.getElementById('sideMark').textContent = initial;
+        document.getElementById('mobMark').textContent = initial;
+        document.getElementById('sideName').textContent = name;
+
+        const syncDot = document.getElementById('syncDot');
+        const syncText = document.getElementById('syncText');
+        const publishDot = document.getElementById('publishDot');
+        if (hasLocalOverride) {
+          syncDot.className = 'dot dot-warn';
+          syncText.textContent = 'Sin publicar';
+          publishDot.classList.add('is-shown');
+        } else {
+          syncDot.className = 'dot dot-ok';
+          syncText.textContent = 'Al día';
+          publishDot.classList.remove('is-shown');
+        }
+      }
+
+      /* ---------- Auth Lock / Unlock ---------- */
+      const lockScreen = document.getElementById('lockScreen');
+      const appShell = document.getElementById('appShell');
+      const bottomNav = document.getElementById('bottomNav');
+
+      function unlockApp() {
+        sessionStorage.setItem(SESSION_AUTH_KEY, '1');
+        lockScreen.style.display = 'none';
+        appShell.classList.add('is-unlocked');
+        bottomNav.style.visibility = 'visible';
+        syncBrandUI();
+        switchView(activeView);
+      }
+
+      function lockApp() {
+        sessionStorage.removeItem(SESSION_AUTH_KEY);
+        closeSheet();
+        appShell.classList.remove('is-unlocked');
+        lockScreen.style.display = 'grid';
+        bottomNav.style.visibility = 'hidden';
+        document.getElementById('fabNewProduct').classList.remove('is-shown');
+        document.getElementById('pinInput').value = '';
+        setTimeout(() => document.getElementById('pinInput').focus(), 80);
+      }
+
+      document.getElementById('pinForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const entered = document.getElementById('pinInput').value.trim();
+        const expected = String(state.store.adminPin || '2026');
+        if (entered === expected) {
+          unlockApp();
+        } else {
+          showToast('PIN incorrecto (inicial: 2026)');
+          document.getElementById('pinInput').select();
+        }
+      });
+
+      document.getElementById('topLockBtn').addEventListener('click', lockApp);
+      document.getElementById('sideLockBtn').addEventListener('click', lockApp);
+
+      /* ---------- Navigation Switching ---------- */
+      const viewTitles = {
+        home: 'Inicio',
+        products: 'Productos',
+        store: 'Mi Tienda',
+        publish: 'Publicar'
+      };
+
+      function switchView(view) {
+        activeView = view;
+        armedDeleteId = null;
+        armedReset = false;
+        document.getElementById('viewHeading').textContent = viewTitles[view] || 'Inicio';
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.nav === view);
+        });
+        document.getElementById('fabNewProduct').classList.toggle('is-shown', view === 'products');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        renderCurrentView();
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+      document.getElementById('fabNewProduct').addEventListener('click', () => openProductSheet(null));
+
+      /* ---------- View Renderer ---------- */
+      function renderCurrentView() {
+        const root = document.getElementById('viewContainer');
+        if (activeView === 'home') renderHome(root);
+        else if (activeView === 'products') renderProducts(root);
+        else if (activeView === 'store') renderStoreSettings(root);
+        else if (activeView === 'publish') renderPublish(root);
+      }
+
+      /* ===== TAB 1: INICIO ===== */
+      function renderHome(root) {
+        const list = state.products;
+        const immediateCount = list.filter(p => p.availability === 'inmediata').length;
+        const preorderCount = list.length - immediateCount;
+        const priced = list.map(p => computePricing(p));
+        const avgProfit = priced.length ? priced.reduce((a, b) => a + b.profit, 0) / priced.length : 0;
+        const avgPrice = priced.length ? priced.reduce((a, b) => a + b.finalPrice, 0) / priced.length : 0;
+
+        root.innerHTML = `
+          <section class="kpi-grid" aria-label="Resumen financiero del catálogo">
+            <article class="card card-anchor span-7">
+              <span class="mono-label">Ganancia Neta Promedio / Producto</span>
+              <div class="kpi-val">+${fmtUSD(avgProfit)}</div>
+              <p class="kpi-sub">Ticket medio por pieza: <strong style="color:#FFFFFF;">${fmtUSD(avgPrice)}</strong> &middot; Margen global: ${esc(state.store.marginPct)}%</p>
+            </article>
+
+            <article class="card span-5">
+              <span class="mono-label">Catálogo Activo</span>
+              <div class="kpi-val">${list.length}</div>
+              <p class="kpi-sub"><span class="dot dot-ok" style="margin-right:4px;"></span>${immediateCount} inmediata &middot; ${preorderCount} encargo</p>
+            </article>
+
+            <article class="card span-4">
+              <span class="mono-label">Margen Global</span>
+              <div class="kpi-val" style="font-size:1.85rem;">${esc(state.store.marginPct)}%</div>
+              <p class="kpi-sub">Sobre precio final</p>
+            </article>
+
+            <article class="card span-4">
+              <span class="mono-label">Empaque Base</span>
+              <div class="kpi-val" style="font-size:1.85rem;">${fmtUSD(state.store.packCost)}</div>
+              <p class="kpi-sub">Sumado al costo</p>
+            </article>
+
+            <article class="card span-4">
+              <span class="mono-label">Modo Precios</span>
+              <div class="kpi-val" style="font-size:1.55rem;padding-top:4px;">${state.store.showOriginalPrice ? 'Opción B' : 'Opción A'}</div>
+              <p class="kpi-sub">${state.store.showOriginalPrice ? 'Ref. SHEGLAM visible' : 'Solo precio final'}</p>
+            </article>
+          </section>
+
+          <span class="mono-label" style="display:block;margin-bottom:10px;">Acciones rápidas (1 toque)</span>
+          <section class="quick-grid">
+            <button type="button" class="quick-tile quick-tile-accent" id="qaAdd">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+              <span class="quick-title">Nuevo Producto</span>
+              <span class="quick-desc">Sube foto y calcula precio</span>
+            </button>
+
+            <button type="button" class="quick-tile" id="qaPublish">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <span class="quick-title">Publicar Web</span>
+              <span class="quick-desc">${hasLocalOverride ? 'Tienes cambios listos' : 'GitHub Pages / archivo'}</span>
+            </button>
+
+            <a href="./index.html" class="quick-tile">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </span>
+              <span class="quick-title">Ver Catálogo</span>
+              <span class="quick-desc">Vista de tus clientas</span>
+            </a>
+
+            <a href="./plan-de-negocio.html" class="quick-tile">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <span class="quick-title">Plan de Negocio</span>
+              <span class="quick-desc">Checklist y guiones WA</span>
+            </a>
+          </section>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+              <div>
+                <span class="mono-label">Estado de tu tienda</span>
+                <h2 style="margin:4px 0 0;font-size:16px;font-weight:700;">${esc(state.store.name)}</h2>
+              </div>
+              <button type="button" class="btn btn-sm" id="qaEditStore">Editar</button>
+            </div>
+            <div style="display:grid;gap:8px;font-size:13.5px;color:var(--ink-secondary);padding-top:10px;border-top:1px solid var(--border);">
+              <div><strong style="color:var(--ink);">WhatsApp pedidos:</strong> <span style="font-family:var(--font-mono);">${esc(state.store.whatsappDisplay || '+' + state.store.whatsapp)}</span></div>
+              <div><strong style="color:var(--ink);">Aviso superior:</strong> ${esc(state.store.batchNotice)}</div>
+            </div>
+          </article>
+        `;
+
+        document.getElementById('qaAdd').addEventListener('click', () => openProductSheet(null));
+        document.getElementById('qaPublish').addEventListener('click', () => switchView('publish'));
+        document.getElementById('qaEditStore').addEventListener('click', () => switchView('store'));
+      }
+
+      /* ===== TAB 2: PRODUCTOS ===== */
+      function renderProducts(root) {
+        const filters = ['all', 'inmediata', 'encargo', ...Array.from(new Set(state.products.map(p => p.category).filter(Boolean)))];
+        const filterLabels = { all: `Todos (${state.products.length})`, inmediata: 'Inmediata', encargo: 'Encargo' };
+
+        let filtered = state.products.slice();
+        if (prodFilter === 'inmediata' || prodFilter === 'encargo') {
+          filtered = filtered.filter(p => p.availability === prodFilter);
+        } else if (prodFilter !== 'all') {
+          filtered = filtered.filter(p => p.category === prodFilter);
+        }
+        if (prodSearch.trim()) {
+          const q = prodSearch.trim().toLowerCase();
+          filtered = filtered.filter(p =>
+            (p.name || '').toLowerCase().includes(q) ||
+            (p.category || '').toLowerCase().includes(q) ||
+            (p.shades || []).join(' ').toLowerCase().includes(q)
+          );
+        }
+
+        root.innerHTML = `
+          <div class="toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="prodSearchInput" value="${esc(prodSearch)}" placeholder="Buscar producto o tono..." aria-label="Buscar en mis productos">
+            </div>
+            <button type="button" class="btn btn-accent desktop-new-btn" id="desktopNewBtn">+ Nuevo Producto</button>
+          </div>
+
+          <div class="chip-strip" role="group" aria-label="Filtrar productos">
+            ${filters.map(f => `<button type="button" class="chip ${prodFilter === f ? 'is-active' : ''}" data-pfilter="${esc(f)}">${esc(filterLabels[f] || f)}</button>`).join('')}
+          </div>
+
+          <div class="prod-list" id="prodList">
+            ${filtered.length ? filtered.map(p => {
+              const pr = computePricing(p);
+              const isImm = p.availability === 'inmediata';
+              const isArmed = armedDeleteId === p.id;
+              return `
+                <article class="prod-row">
+                  <img class="prod-thumb" src="${esc(p.image)}" alt="${esc(p.name)}">
+                  <div class="prod-main">
+                    <h2 class="prod-name">${esc(p.name)}</h2>
+                    <div class="prod-pricing">
+                      SHEGLAM ${fmtUSD(pr.shein)} &rarr; Venta <strong>${fmtUSD(pr.finalPrice)}</strong> <span class="prod-profit">(+${fmtUSD(pr.profit)})</span>
+                    </div>
+                    <button type="button" class="avail-toggle" data-toggle-avail="${esc(p.id)}" title="Tocar para cambiar disponibilidad">
+                      <span class="dot ${isImm ? 'dot-ok' : ''}"></span>
+                      ${isImm ? 'Entrega Inmediata' : 'Por Encargo 50%'} &harr;
+                    </button>
+                  </div>
+                  <div class="prod-actions">
+                    <button type="button" class="btn btn-sm" data-edit-id="${esc(p.id)}">Editar</button>
+                    <button type="button" class="btn btn-sm btn-danger ${isArmed ? 'is-armed' : ''}" data-del-id="${esc(p.id)}">
+                      ${isArmed ? 'Confirmar' : 'Borrar'}
+                    </button>
+                  </div>
+                </article>`;
+            }).join('') : `<div class="card" style="text-align:center;color:var(--ink-secondary);">No hay productos con ese filtro.</div>`}
+          </div>
+        `;
+
+        const sInput = document.getElementById('prodSearchInput');
+        sInput.addEventListener('input', () => {
+          prodSearch = sInput.value;
+          const pos = sInput.selectionStart;
+          renderProducts(root);
+          const next = document.getElementById('prodSearchInput');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+
+        const desktopNewBtn = document.getElementById('desktopNewBtn');
+        if (desktopNewBtn) desktopNewBtn.addEventListener('click', () => openProductSheet(null));
+
+        root.querySelectorAll('[data-pfilter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            prodFilter = btn.dataset.pfilter;
+            renderProducts(root);
+          });
+        });
+
+        root.querySelectorAll('[data-toggle-avail]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.products.find(x => x.id === btn.dataset.toggleAvail);
+            if (!p) return;
+            p.availability = p.availability === 'inmediata' ? 'encargo' : 'inmediata';
+            saveState();
+            renderProducts(root);
+            showToast(`${p.name}: ${p.availability === 'inmediata' ? 'Entrega Inmediata' : 'Por Encargo'}`);
+          });
+        });
+
+        root.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => openProductSheet(btn.dataset.editId));
+        });
+
+        root.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delId;
+            if (armedDeleteId !== id) {
+              armedDeleteId = id;
+              renderProducts(root);
+              showToast('Toca "Confirmar" para eliminar');
+              return;
+            }
+            state.products = state.products.filter(x => x.id !== id);
+            armedDeleteId = null;
+            saveState();
+            renderProducts(root);
+            showToast('Producto eliminado');
+          });
+        });
+      }
+
+      /* ===== TAB 3: MI TIENDA ===== */
+      function renderStoreSettings(root) {
+        const s = state.store;
+        const sample = computePricing({ sheinPrice: 5.00, shipCost: 1.80 }, s.marginPct, s.packCost);
+
+        root.innerHTML = `
+          <article class="card">
+            <span class="mono-label">Identidad &amp; Reglas de Precio</span>
+            <h2 style="margin:6px 0 16px;font-family:var(--font-display);font-size:22px;">Configuración de tu tienda</h2>
+
+            <form id="storeForm" class="form-grid">
+              <div class="field">
+                <label for="stName">Nombre de la tienda</label>
+                <input type="text" id="stName" value="${esc(s.name)}" placeholder="Ej. Osba Beauty" required>
+              </div>
+
+              <div class="field">
+                <label for="stTagline">Subtítulo / Eslogan</label>
+                <input type="text" id="stTagline" value="${esc(s.tagline)}">
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="stWa">WhatsApp (código país + número)</label>
+                  <input type="tel" id="stWa" value="${esc(s.whatsapp)}" placeholder="584126289001" required>
+                  <span class="field-hint">Solo números, sin + ni espacios (ej. <code>584126289001</code>).</span>
+                </div>
+                <div class="field">
+                  <label for="stWaDisp">WhatsApp visible al cliente</label>
+                  <input type="text" id="stWaDisp" value="${esc(s.whatsappDisplay || '+58 412-6289001')}" placeholder="+58 412-6289001">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="stNotice">Cinta superior (cierre de lote y envíos)</label>
+                <input type="text" id="stNotice" value="${esc(s.batchNotice)}">
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="stMargin">Margen global (%)</label>
+                  <input type="number" id="stMargin" min="10" max="70" step="1" value="${esc(s.marginPct)}" required>
+                </div>
+                <div class="field">
+                  <label for="stPack">Empaque base por producto (USD)</label>
+                  <input type="number" id="stPack" min="0" max="5" step="0.1" value="${esc(s.packCost)}" required>
+                </div>
+              </div>
+
+              <div class="live-preview-strip" id="storeSamplePreview">
+                <div><span>Ejemplo $5 SHEGLAM</span><strong>Costo ${fmtUSD(sample.landed)}</strong></div>
+                <div><span>Venta sugerida</span><strong style="color:var(--accent);">${fmtUSD(sample.finalPrice)}</strong></div>
+                <div><span>Tu ganancia</span><strong style="color:var(--signal-ok);">+${fmtUSD(sample.profit)}</strong></div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="stPin">PIN de acceso Admin</label>
+                  <input type="text" id="stPin" inputmode="numeric" value="${esc(s.adminPin || '2026')}" required>
+                </div>
+                <div class="field" style="display:flex;align-items:center;gap:10px;padding-top:24px;">
+                  <input type="checkbox" id="stShowOrig" style="width:20px;height:20px;min-height:auto;accent-color:var(--accent);" ${s.showOriginalPrice ? 'checked' : ''}>
+                  <label for="stShowOrig" style="margin:0;cursor:pointer;">Mostrar precio SHEGLAM (Opción B)</label>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:10px;padding-top:6px;">
+                <button type="submit" class="btn btn-dark" style="width:100%;min-height:46px;font-size:14px;">Guardar configuración</button>
+                <a id="testWaLink" href="https://api.whatsapp.com/send?phone=${esc(String(s.whatsapp).replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;">
+                  Probar botón de WhatsApp &nearr;
+                </a>
+              </div>
+            </form>
+          </article>
+        `;
+
+        function updateSample() {
+          const m = Number(document.getElementById('stMargin').value) || 40;
+          const pk = Number(document.getElementById('stPack').value) || 0;
+          const p = computePricing({ sheinPrice: 5.00, shipCost: 1.80 }, m, pk);
+          document.getElementById('storeSamplePreview').innerHTML = `
+            <div><span>Ejemplo $5 SHEGLAM</span><strong>Costo ${fmtUSD(p.landed)}</strong></div>
+            <div><span>Venta sugerida</span><strong style="color:var(--accent);">${fmtUSD(p.finalPrice)}</strong></div>
+            <div><span>Tu ganancia</span><strong style="color:var(--signal-ok);">+${fmtUSD(p.profit)}</strong></div>
+          `;
+        }
+        document.getElementById('stMargin').addEventListener('input', updateSample);
+        document.getElementById('stPack').addEventListener('input', updateSample);
+
+        document.getElementById('storeForm').addEventListener('submit', e => {
+          e.preventDefault();
+          state.store.name = document.getElementById('stName').value.trim() || 'Osba Beauty';
+          state.store.tagline = document.getElementById('stTagline').value.trim();
+          state.store.whatsapp = document.getElementById('stWa').value.replace(/\D/g, '') || '584126289001';
+          state.store.whatsappDisplay = document.getElementById('stWaDisp').value.trim() || `+${state.store.whatsapp}`;
+          state.store.batchNotice = document.getElementById('stNotice').value.trim();
+          state.store.marginPct = Number(document.getElementById('stMargin').value) || 40;
+          state.store.packCost = Number(document.getElementById('stPack').value) || 0.6;
+          state.store.adminPin = document.getElementById('stPin').value.trim() || '2026';
+          state.store.showOriginalPrice = document.getElementById('stShowOrig').checked;
+          saveState();
+          document.getElementById('testWaLink').href = `https://api.whatsapp.com/send?phone=${state.store.whatsapp}`;
+          showToast('Tienda actualizada — recuerda publicar en GitHub');
+        });
+      }
+
+      /* ===== TAB 4: PUBLICAR (1-Tap GitHub Pages + Manual Export) ===== */
+      function renderPublish(root) {
+        const exportCode = generateExportCode();
+        const gh = ghCreds || {};
+        const sizeKb = (new Blob([exportCode]).size / 1024).toFixed(1);
+
+        root.innerHTML = `
+          <div class="form-grid">
+            <!-- Direct 1-Tap GitHub Pages Sync -->
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                <span class="mono-label">Opción 1 · Automático desde el celular</span>
+                <span class="status-pill"><span class="dot ${gh.token ? 'dot-ok' : ''}"></span>${gh.token ? 'Conectado' : 'Sin configurar'}</span>
+              </div>
+              <h2 style="margin:0 0 6px;font-family:var(--font-display);font-size:21px;">Publicar directo en GitHub Pages</h2>
+              <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-secondary);">
+                Conecta tu repositorio una sola vez y cada cambio que hagas desde el teléfono se subirá a <code>data/productos.js</code> en 1 toque. Tu token se guarda <strong>solo en este dispositivo</strong> (nunca se incluye en el catálogo público).
+              </p>
+
+              <form id="ghForm" class="form-grid">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ghOwner">Usuario de GitHub</label>
+                    <input type="text" id="ghOwner" value="${esc(gh.owner || '')}" placeholder="Ej. osbardelin" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="ghRepo">Nombre del repositorio</label>
+                    <input type="text" id="ghRepo" value="${esc(gh.repo || '')}" placeholder="Ej. osba-beauty" autocomplete="off">
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ghBranch">Rama</label>
+                    <input type="text" id="ghBranch" value="${esc(gh.branch || 'main')}" placeholder="main">
+                  </div>
+                  <div class="field">
+                    <label for="ghToken">Personal Access Token (Fine-grained)</label>
+                    <input type="password" id="ghToken" value="${esc(gh.token || '')}" placeholder="github_pat_..." autocomplete="off">
+                  </div>
+                </div>
+                <span class="field-hint" style="margin-top:-6px;">
+                  Cómo crearlo en 1 minuto: GitHub &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; elige solo tu repositorio de la tienda &rarr; permiso <strong>Contents: Read and write</strong>.
+                </span>
+
+                <div style="display:grid;gap:8px;">
+                  <button type="submit" class="btn btn-accent" id="ghPushBtn" style="width:100%;min-height:46px;font-size:14px;">
+                    Publicar ahora en GitHub Pages &rarr;
+                  </button>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button type="button" class="btn btn-sm" id="ghSaveOnlyBtn">Guardar conexión</button>
+                    <button type="button" class="btn btn-sm" id="ghClearBtn">Borrar token local</button>
+                  </div>
+                </div>
+              </form>
+              <div class="gh-log" id="ghLog" role="status" aria-live="polite"></div>
+            </article>
+
+            <!-- Manual Export / Backup -->
+            <article class="card">
+              <span class="mono-label">Opción 2 · Archivo manual (${sizeKb} KB)</span>
+              <h2 style="margin:6px 0 6px;font-family:var(--font-display);font-size:21px;">Descargar o copiar <code>productos.js</code></h2>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-secondary);">
+                Si prefieres actualizar manualmente o guardar un respaldo en tu PC/Drive, descarga este único archivo y reemplázalo en la carpeta <code>data/</code>.
+              </p>
+
+              <div style="display:grid;gap:8px;margin-bottom:14px;">
+                <button type="button" class="btn btn-dark" id="downloadFileBtn" style="width:100%;min-height:44px;">Descargar data/productos.js</button>
+                <button type="button" class="btn" id="copyCodeBtn" style="width:100%;min-height:42px;">Copiar código completo</button>
+                <button type="button" class="btn btn-danger ${armedReset ? 'is-armed' : ''}" id="resetCatalogBtn" style="width:100%;min-height:40px;">
+                  ${armedReset ? 'Toca otra vez para restaurar datos originales' : 'Descartar cambios locales y restaurar archivo base'}
+                </button>
+              </div>
+
+              <div class="field">
+                <label for="codePreview">Vista previa de <code>data/productos.js</code></label>
+                <textarea id="codePreview" readonly style="min-height:130px;font-family:var(--font-mono);font-size:11px;">${esc(exportCode)}</textarea>
+              </div>
+            </article>
+          </div>
+        `;
+
+        function readGhInputs() {
+          return {
+            owner: document.getElementById('ghOwner').value.trim(),
+            repo: document.getElementById('ghRepo').value.trim(),
+            branch: document.getElementById('ghBranch').value.trim() || 'main',
+            token: document.getElementById('ghToken').value.trim()
+          };
+        }
+
+        document.getElementById('ghSaveOnlyBtn').addEventListener('click', () => {
+          saveGhCreds(readGhInputs());
+          showToast('Conexión GitHub guardada en este dispositivo');
+          renderPublish(root);
+        });
+
+        document.getElementById('ghClearBtn').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_GH_KEY);
+          ghCreds = {};
+          showToast('Credenciales borradas de este dispositivo');
+          renderPublish(root);
+        });
+
+        document.getElementById('ghForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const cfg = readGhInputs();
+          const logEl = document.getElementById('ghLog');
+          const btn = document.getElementById('ghPushBtn');
+
+          if (!cfg.owner || !cfg.repo || !cfg.token) {
+            logEl.className = 'gh-log is-shown';
+            logEl.innerHTML = 'Completa <strong>Usuario</strong>, <strong>Repositorio</strong> y <strong>Token</strong> para publicar directo en GitHub.';
+            return;
+          }
+          saveGhCreds(cfg);
+          btn.disabled = true;
+          btn.textContent = 'Publicando en GitHub...';
+          logEl.className = 'gh-log is-shown';
+          logEl.textContent = 'Conectando con la API oficial de GitHub...';
+
+          try {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data/productos.js`;
+            const headers = {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28'
+            };
+
+            let sha = undefined;
+            const getResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            if (getResp.ok) {
+              const meta = await getResp.json();
+              sha = meta.sha;
+            } else if (getResp.status !== 404) {
+              const errData = await getResp.json().catch(() => ({}));
+              throw new Error(errData.message || `Error ${getResp.status} al leer el repositorio`);
+            }
+
+            const contentBase64 = utf8ToBase64(generateExportCode());
+            const body = {
+              message: `Actualizar catálogo ${state.store.name} desde Admin móvil`,
+              content: contentBase64,
+              branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+
+            const putResp = await fetch(apiUrl, {
+              method: 'PUT',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+
+            if (!putResp.ok) {
+              const errData = await putResp.json().catch(() => ({}));
+              throw new Error(errData.message || `Error ${putResp.status} al subir cambios`);
+            }
+
+            localStorage.removeItem(STORAGE_DATA_KEY);
+            hasLocalOverride = false;
+            syncBrandUI();
+            const liveUrl = `https://${cfg.owner}.github.io/${cfg.repo}/`;
+            logEl.innerHTML = `
+              <strong style="color:var(--signal-ok);">&#10003; ¡Publicado con éxito en GitHub!</strong><br>
+              Tu tienda en vivo se actualizará en ~60 segundos:
+              <a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">${esc(liveUrl)} &nearr;</a>
+            `;
+            showToast('¡Catálogo publicado en GitHub Pages!');
+          } catch (err) {
+            logEl.innerHTML = `<strong style="color:var(--accent);">No se pudo publicar:</strong> ${esc(err.message)}<br><span style="font-size:12px;">Verifica usuario, repositorio, rama y que el token tenga permiso <em>Contents: Read and write</em>.</span>`;
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = 'Publicar ahora en GitHub Pages &rarr;';
+          }
+        });
+
+        document.getElementById('downloadFileBtn').addEventListener('click', () => {
+          const blob = new Blob([exportCode], { type: 'application/javascript;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'productos.js';
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast('productos.js descargado');
+        });
+
+        document.getElementById('copyCodeBtn').addEventListener('click', () => {
+          copyToClipboard(exportCode, 'Código de productos.js copiado');
+        });
+
+        document.getElementById('resetCatalogBtn').addEventListener('click', () => {
+          if (!armedReset) {
+            armedReset = true;
+            renderPublish(root);
+            return;
+          }
+          localStorage.removeItem(STORAGE_DATA_KEY);
+          hasLocalOverride = false;
+          armedReset = false;
+          state = JSON.parse(JSON.stringify(defaultData));
+          syncBrandUI();
+          renderPublish(root);
+          showToast('Datos restaurados al archivo base');
+        });
+      }
+
+      /* ---------- Product Editor Bottom Sheet (Add / Edit) ---------- */
+      const overlay = document.getElementById('overlay');
+      const productSheet = document.getElementById('productSheet');
+
+      function closeSheet() {
+        overlay.classList.remove('is-open');
+        productSheet.classList.remove('is-open');
+        document.body.style.overflow = '';
+        uploadedDataUrl = '';
+      }
+      overlay.addEventListener('click', closeSheet);
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+      function openProductSheet(productId) {
+        const editing = productId ? state.products.find(p => p.id === productId) : null;
+        uploadedDataUrl = '';
+        document.getElementById('sheetTitle').textContent = editing ? 'Editar producto' : 'Nuevo producto';
+
+        const initPrice = computePricing(editing || { sheinPrice: 5.99, shipCost: 1.80 });
+        const body = document.getElementById('sheetBody');
+        body.innerHTML = `
+          <form id="prodEditorForm" class="form-grid">
+            <div class="live-preview-strip" id="prodLiveCalc">
+              <div><span>Costo total</span><strong>${fmtUSD(initPrice.landed)}</strong></div>
+              <div><span>Precio venta</span><strong style="color:var(--accent);">${fmtUSD(initPrice.finalPrice)}</strong></div>
+              <div><span>Tu ganancia</span><strong style="color:var(--signal-ok);">+${fmtUSD(initPrice.profit)}</strong></div>
+            </div>
+
+            <div class="field">
+              <label for="fName">Nombre del producto</label>
+              <input type="text" id="fName" value="${esc(editing ? editing.name : '')}" placeholder="Ej. Sun Sculpt Liquid Contour" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fCat">Categoría</label>
+                <select id="fCat">
+                  ${['Rostro', 'Labios', 'Ojos', 'Herramientas', 'Combos'].map(c => `<option ${editing && editing.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAvail">Disponibilidad</label>
+                <select id="fAvail">
+                  <option value="encargo" ${!editing || editing.availability === 'encargo' ? 'selected' : ''}>Por Encargo (50%)</option>
+                  <option value="inmediata" ${editing && editing.availability === 'inmediata' ? 'selected' : ''}>Entrega Inmediata</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fShein">Precio oficial SHEGLAM (USD)</label>
+                <input type="number" id="fShein" step="0.01" min="0.5" value="${editing ? editing.sheinPrice : '5.99'}" required>
+              </div>
+              <div class="field">
+                <label for="fShip">Flete aéreo est. (USD)</label>
+                <input type="number" id="fShip" step="0.1" min="0" value="${editing ? editing.shipCost : '1.80'}" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fCustom">Precio manual (opcional)</label>
+                <input type="number" id="fCustom" step="0.01" min="0" value="${editing && editing.customPrice ? editing.customPrice : ''}" placeholder="Automático">
+              </div>
+              <div class="field">
+                <label for="fBadge">Etiqueta corta</label>
+                <input type="text" id="fBadge" value="${esc(editing ? (editing.badge || '') : 'Nuevo')}" placeholder="Top Viral">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fShades">Tonos / variantes (separados por coma)</label>
+              <input type="text" id="fShades" value="${esc(editing ? (editing.shades || []).join(', ') : 'Original')}" placeholder="Ej. Soft Tan, Golden Sun">
+            </div>
+
+            <div class="field">
+              <label for="fFile">Foto del producto (galería, cámara o PC)</label>
+              <input type="file" id="fFile" accept="image/*" style="padding:8px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+                <img id="fPreviewImg" src="${esc(editing ? editing.image : './img/01-color-bloom-blush.webp')}" alt="Vista previa" style="width:52px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:9px;padding:3px;flex-shrink:0;">
+                <div style="flex:1;">
+                  <input type="text" id="fImgPath" value="${esc(editing ? editing.image : '')}" placeholder="./img/11-producto.webp">
+                  <span class="field-hint">Si subes foto arriba, se comprime automáticamente.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fDesc">Descripción breve</label>
+              <textarea id="fDesc" placeholder="Acabado, textura o beneficio principal...">${esc(editing ? (editing.desc || '') : '')}</textarea>
+            </div>
+
+            <div class="field">
+              <label for="fSource">Link oficial SHEGLAM (opcional)</label>
+              <input type="url" id="fSource" value="${esc(editing ? (editing.sourceUrl || '') : '')}" placeholder="https://www.sheglam.com/product/...">
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width:100%;min-height:46px;font-size:14px;">
+              ${editing ? 'Guardar cambios' : 'Agregar producto al catálogo'}
+            </button>
+          </form>
+        `;
+
+        function syncLiveCalc() {
+          const customP = parseFloat(document.getElementById('fCustom').value);
+          const pr = computePricing({
+            sheinPrice: parseFloat(document.getElementById('fShein').value) || 0,
+            shipCost: parseFloat(document.getElementById('fShip').value) || 0,
+            customPrice: !isNaN(customP) && customP > 0 ? customP : null
+          });
+          document.getElementById('prodLiveCalc').innerHTML = `
+            <div><span>Costo total</span><strong>${fmtUSD(pr.landed)}</strong></div>
+            <div><span>Precio venta</span><strong style="color:var(--accent);">${fmtUSD(pr.finalPrice)}</strong></div>
+            <div><span>Tu ganancia</span><strong style="color:var(--signal-ok);">+${fmtUSD(pr.profit)}</strong></div>
+          `;
+        }
+        ['fShein', 'fShip', 'fCustom'].forEach(id => document.getElementById(id).addEventListener('input', syncLiveCalc));
+
+        document.getElementById('fFile').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, dataUrl => {
+            uploadedDataUrl = dataUrl;
+            document.getElementById('fPreviewImg').src = dataUrl;
+            document.getElementById('fImgPath').value = '(Foto optimizada desde tu dispositivo)';
+            showToast('Foto lista y optimizada');
+          });
+        });
+
+        document.getElementById('fImgPath').addEventListener('input', e => {
+          const v = e.target.value.trim();
+          if (v && !v.startsWith('(')) {
+            uploadedDataUrl = '';
+            document.getElementById('fPreviewImg').src = v;
+          }
+        });
+
+        document.getElementById('prodEditorForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const rawPath = document.getElementById('fImgPath').value.trim();
+          const imgFinal = uploadedDataUrl || (rawPath && !rawPath.startsWith('(') ? rawPath : './img/01-color-bloom-blush.webp');
+          const customP = parseFloat(document.getElementById('fCustom').value);
+          const item = {
+            id: editing ? editing.id : 'sg-' + Date.now().toString(36),
+            name: document.getElementById('fName').value.trim(),
+            brand: editing ? (editing.brand || 'SHEGLAM') : 'SHEGLAM',
+            category: document.getElementById('fCat').value,
+            availability: document.getElementById('fAvail').value,
+            sheinPrice: parseFloat(document.getElementById('fShein').value) || 5,
+            shipCost: parseFloat(document.getElementById('fShip').value) || 1.8,
+            customPrice: !isNaN(customP) && customP > 0 ? customP : null,
+            shades: document.getElementById('fShades').value.split(',').map(x => x.trim()).filter(Boolean),
+            badge: document.getElementById('fBadge').value.trim(),
+            desc: document.getElementById('fDesc').value.trim(),
+            image: imgFinal,
+            sourceUrl: document.getElementById('fSource').value.trim()
+          };
+          if (editing) {
+            const idx = state.products.findIndex(x => x.id === editing.id);
+            if (idx >= 0) state.products[idx] = item;
+            showToast('Producto actualizado');
+          } else {
+            state.products.unshift(item);
+            showToast('Producto agregado al catálogo');
+          }
+          saveState();
+          closeSheet();
+          renderCurrentView();
+        });
+
+        overlay.classList.add('is-open');
+        productSheet.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      /* ---------- Helpers: Export, Base64 UTF-8, Image Compress, Clipboard ---------- */
+      function generateExportCode() {
+        // Strictly export ONLY catalog store + products (NEVER GitHub tokens!)
+        const cleanPayload = {
+          store: { ...state.store },
+          products: state.products
+        };
+        return `// Archivo de datos del catálogo ${state.store.name} (generado desde admin.html)\n\nwindow.OSBA_CATALOG_DATA = ${JSON.stringify(cleanPayload, null, 2)};\n`;
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 480;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const webp = canvas.toDataURL('image/webp', 0.82);
+            callback(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(msg);
+        } catch (e) {
+          showToast('Selecciona el texto y cópialo manualmente');
+        }
+      }
+
+      /* ---------- Init ---------- */
+      syncBrandUI();
+      if (sessionStorage.getItem(SESSION_AUTH_KEY) === '1') {
+        unlockApp();
+      } else {
+        bottomNav.style.visibility = 'hidden';
+      }
+    })();
+  </script>
+</body>
+</html>
