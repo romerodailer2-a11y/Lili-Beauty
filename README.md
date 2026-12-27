@@ -1,6 +1,11 @@
 # Osba Beauty · Tienda Web + App Admin Móvil + Plan de Negocio
 
-Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, listo para funcionar en local y publicar gratis en **GitHub Pages**.
+Proyecto completo del emprendimiento de maquillaje digital de **Osbardelin**, publicado en **GitHub Pages**.
+
+## Enlaces en vivo
+- **Tienda / Catálogo público (para clientas):** https://romerodailer2-a11y.github.io/Osba-Beauty/
+- **App Admin móvil (gestión privada):** https://romerodailer2-a11y.github.io/Osba-Beauty/admin.html
+- **Plan de Negocio interactivo:** https://romerodailer2-a11y.github.io/Osba-Beauty/plan-de-negocio.html
 
 ## Archivos del proyecto
 - `index.html` — **Catálogo público para clientas** (100% limpio sin botones técnicos, grilla de 2 columnas en celular, Opción B transparente con precio oficial SHEGLAM + desglose, selector de tonos y carrito conectado a WhatsApp `+58 412-6289001`).
