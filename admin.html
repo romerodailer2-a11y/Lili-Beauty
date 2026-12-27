@@ -1285,9 +1285,9 @@
         root.innerHTML = `
           <section class="kpi-grid" aria-label="Resumen financiero del catálogo">
             <article class="card card-anchor span-7">
-              <span class="mono-label">Ganancia Neta Promedio / Producto</span>
+              <span class="mono-label">Ganancia Estimada Por Cada Venta (Promedio)</span>
               <div class="kpi-val">+${fmtUSD(avgProfit)}</div>
-              <p class="kpi-sub">Ticket medio por pieza: <strong style="color:#FFFFFF;">${fmtUSD(avgPrice)}</strong> &middot; Margen global: ${esc(state.store.marginPct)}%</p>
+              <p class="kpi-sub">Precio promedio en catálogo: <strong style="color:#FFFFFF;">${fmtUSD(avgPrice)}</strong> &middot; Proyección según tus ${list.length} productos (no son ventas realizadas)</p>
             </article>
 
             <article class="card span-5">
