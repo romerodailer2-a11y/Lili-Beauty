@@ -100,7 +100,11 @@
     .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
     .btn-sm { font-size: 12px; padding: 6px 12px; min-height: 34px; }
     .btn-danger { color: var(--accent); border-color: rgba(159, 18, 57, 0.25); background: var(--surface); }
+    .btn-danger:hover { background: var(--accent-soft); border-color: var(--accent); }
     .btn-danger.is-armed { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .btn-danger.is-armed:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-icon-trash { min-width: 38px; padding: 6px 10px; }
+    .btn-icon-trash.is-armed { padding: 6px 12px; }
 
     /* PIN Lock Screen */
     .lock-screen {
@@ -1002,6 +1006,7 @@
       const SESSION_AUTH_KEY = 'lili_beauty_admin_unlocked_v2';
       const AUTH_SALT = 'osba-beauty-auth-v1::';
       const FALLBACK_HASH = '5e21c7088d5bb20a554d03a0506e2d25bbcd33eaab5ef7d913aada0363bac5dc';
+      const TRASH_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
       /* Limpieza automática de datos de prueba heredados (v1) al abrir el Admin */
       ['osba_beauty_catalog_override_v1', 'osba_beauty_gh_creds_v1', 'osba_beauty_cart_v1'].forEach(k => {
@@ -1418,8 +1423,9 @@
                   </div>
                   <div class="prod-actions">
                     <button type="button" class="btn btn-sm" data-edit-id="${esc(p.id)}">Editar</button>
-                    <button type="button" class="btn btn-sm btn-danger ${isArmed ? 'is-armed' : ''}" data-del-id="${esc(p.id)}">
-                      ${isArmed ? 'Confirmar' : 'Borrar'}
+                    <button type="button" class="btn btn-sm btn-danger btn-icon-trash ${isArmed ? 'is-armed' : ''}" data-del-id="${esc(p.id)}" aria-label="${isArmed ? 'Confirmar eliminación de ' + esc(p.name) : 'Eliminar ' + esc(p.name)}" title="${isArmed ? 'Toca para confirmar eliminación' : 'Eliminar producto'}">
+                      ${TRASH_ICON_SVG}
+                      ${isArmed ? '<span>Confirmar</span>' : ''}
                     </button>
                   </div>
                 </article>`;
@@ -1938,6 +1944,12 @@
             <button type="submit" class="btn btn-accent" style="width:100%;min-height:46px;font-size:14px;">
               ${editing ? 'Guardar cambios' : 'Agregar producto al catálogo'}
             </button>
+            ${editing ? `
+              <button type="button" class="btn btn-danger" id="sheetDeleteBtn" style="width:100%;min-height:42px;font-size:13.5px;">
+                ${TRASH_ICON_SVG}
+                <span>Eliminar este producto</span>
+              </button>
+            ` : ''}
           </form>
         `;
 
@@ -2013,6 +2025,26 @@
           closeSheet();
           renderCurrentView();
         });
+
+        const sheetDeleteBtn = document.getElementById('sheetDeleteBtn');
+        if (sheetDeleteBtn && editing) {
+          let armedSheetDelete = false;
+          sheetDeleteBtn.addEventListener('click', () => {
+            if (!armedSheetDelete) {
+              armedSheetDelete = true;
+              sheetDeleteBtn.classList.add('is-armed');
+              sheetDeleteBtn.innerHTML = `${TRASH_ICON_SVG}<span>Confirmar eliminación</span>`;
+              showToast('Toca otra vez para eliminar el producto');
+              return;
+            }
+            state.products = state.products.filter(x => x.id !== editing.id);
+            armedDeleteId = null;
+            saveState();
+            closeSheet();
+            renderCurrentView();
+            showToast('Producto eliminado');
+          });
+        }
 
         overlay.classList.add('is-open');
         productSheet.classList.add('is-open');
