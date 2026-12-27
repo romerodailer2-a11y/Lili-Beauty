@@ -2083,8 +2083,8 @@
 
             <div class="kpi-bottom">
               <div>
-                <span class="kpi-figure" data-counter="45" data-suffix="%">45%</span>
-                <span class="kpi-unit">rango 35% – 55%</span>
+                <span class="kpi-figure" data-counter="40" data-suffix="%">40%</span>
+                <span class="kpi-unit">rango 30% – 45%</span>
               </div>
               <svg class="sparkline-svg" viewBox="0 0 150 48" fill="none" aria-hidden="true">
                 <path class="sparkline-path" d="M2 40 C 24 38, 36 30, 56 28 C 78 26, 92 16, 114 13 C 128 11, 138 7, 148 4" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
@@ -2426,18 +2426,18 @@
             <h3 class="card-title" style="margin:6px 0 14px;font-size:18px;">Configura tu producto</h3>
 
             <div class="preset-row" role="group" aria-label="Ejemplos rápidos de productos">
-              <button type="button" class="preset-chip is-active" data-preset="blush">Rubor SHEGLAM ($5.50)</button>
-              <button type="button" class="preset-chip" data-preset="gloss">Lip Gloss ($3.50)</button>
-              <button type="button" class="preset-chip" data-preset="palette">Paleta Sombras ($9.00)</button>
-              <button type="button" class="preset-chip" data-preset="combo">Combo 3 Piezas ($14.50)</button>
+              <button type="button" class="preset-chip is-active" data-preset="blush">Rubor SHEGLAM ($5.06)</button>
+              <button type="button" class="preset-chip" data-preset="gloss">Lip Oil SHEGLAM ($4.89)</button>
+              <button type="button" class="preset-chip" data-preset="palette">Primer Hidratante ($10.02)</button>
+              <button type="button" class="preset-chip" data-preset="combo">Set Brochas ($11.02)</button>
             </div>
 
             <div class="control-group">
               <div class="control-label-row">
                 <label class="control-label" for="inpCost">Costo del producto en SHEIN / Proveedor (USD)</label>
-                <span class="control-val" id="valCost">$5.50</span>
+                <span class="control-val" id="valCost">$5.06</span>
               </div>
-              <input class="range-input" type="range" id="inpCost" min="1.5" max="35" step="0.5" value="5.5">
+              <input class="range-input" type="range" id="inpCost" min="1.5" max="35" step="0.01" value="5.06">
             </div>
 
             <div class="control-group">
@@ -2451,17 +2451,17 @@
             <div class="control-group">
               <div class="control-label-row">
                 <label class="control-label" for="inpPack">Empaque, burbuja, tarjeta y comisión de cambio (USD)</label>
-                <span class="control-val" id="valPack">$0.70</span>
+                <span class="control-val" id="valPack">$0.60</span>
               </div>
-              <input class="range-input" type="range" id="inpPack" min="0.2" max="4" step="0.1" value="0.7">
+              <input class="range-input" type="range" id="inpPack" min="0.2" max="4" step="0.1" value="0.6">
             </div>
 
             <div class="control-group">
               <div class="control-label-row">
                 <label class="control-label" for="inpMargin">Margen de ganancia neto sobre el precio final (%)</label>
-                <span class="control-val" id="valMargin">45%</span>
+                <span class="control-val" id="valMargin">40%</span>
               </div>
-              <input class="range-input" type="range" id="inpMargin" min="25" max="65" step="1" value="45">
+              <input class="range-input" type="range" id="inpMargin" min="25" max="65" step="1" value="40">
             </div>
 
             <div class="control-group">
@@ -2479,44 +2479,44 @@
               <div class="calc-result-hero" style="margin-top:10px;">
                 <div>
                   <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:4px;">Precio sugerido de venta</div>
-                  <div class="calc-price" id="outPrice">$14.55</div>
+                  <div class="calc-price" id="outPrice">$12.43</div>
                 </div>
                 <div style="text-align:right;">
                   <div style="font-size:12px;color:var(--ink-muted);">Abono inicial (50% encargo)</div>
-                  <div style="font-family:var(--font-mono);font-size:19px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;" id="outDeposit">$7.28</div>
+                  <div style="font-family:var(--font-mono);font-size:19px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;" id="outDeposit">$6.22</div>
                 </div>
               </div>
 
               <div class="calc-breakdown">
                 <div class="mini-stat">
                   <span class="mono-label">Costo Total Real</span>
-                  <div class="mini-stat-val" id="outLanded">$8.00</div>
+                  <div class="mini-stat-val" id="outLanded">$7.46</div>
                 </div>
                 <div class="mini-stat">
                   <span class="mono-label">Ganancia Neta / Und</span>
-                  <div class="mini-stat-val" style="color:var(--signal-ok);" id="outUnitProfit">+$6.55</div>
+                  <div class="mini-stat-val" style="color:var(--signal-ok);" id="outUnitProfit">+$4.97</div>
                 </div>
                 <div class="mini-stat">
                   <span class="mono-label">Facturación Mensual</span>
-                  <div class="mini-stat-val" id="outMonthRev">$509.25</div>
+                  <div class="mini-stat-val" id="outMonthRev">$435.17</div>
                 </div>
                 <div class="mini-stat">
                   <span class="mono-label">Utilidad Neta Mensual</span>
-                  <div class="mini-stat-val" style="color:var(--accent);" id="outMonthProfit">$229.25</div>
+                  <div class="mini-stat-val" style="color:var(--accent);" id="outMonthProfit">$174.07</div>
                 </div>
               </div>
             </div>
 
             <div>
               <div class="stacked-meter" aria-hidden="true">
-                <div class="seg-product" id="segProduct" style="width:38%;"></div>
-                <div class="seg-logistics" id="segLogistics" style="width:17%;"></div>
-                <div class="seg-profit" id="segProfit" style="width:45%;"></div>
+                <div class="seg-product" id="segProduct" style="width:41%;"></div>
+                <div class="seg-logistics" id="segLogistics" style="width:19%;"></div>
+                <div class="seg-profit" id="segProfit" style="width:40%;"></div>
               </div>
               <div class="meter-legend">
-                <span><span class="dot dot-ink" style="margin-right:5px;"></span>Producto <strong id="pctProd">38%</strong></span>
-                <span><span class="dot" style="background:var(--lilac);margin-right:5px;"></span>Flete + Empaque <strong id="pctLog">17%</strong></span>
-                <span><span class="dot" style="margin-right:5px;"></span>Ganancia <strong id="pctProf">45%</strong></span>
+                <span><span class="dot dot-ink" style="margin-right:5px;"></span>Producto <strong id="pctProd">41%</strong></span>
+                <span><span class="dot" style="background:var(--lilac);margin-right:5px;"></span>Flete + Empaque <strong id="pctLog">19%</strong></span>
+                <span><span class="dot" style="margin-right:5px;"></span>Ganancia <strong id="pctProf">40%</strong></span>
               </div>
               <p style="margin:14px 0 0;font-size:12.5px;color:var(--ink-muted);">
                 <strong>Fórmula aplicada:</strong> <code>Precio = Costo Total ÷ (1 − Margen%)</code>. El envío nacional MRW es Cobro a Destino (no reduce tu ganancia).
@@ -3220,10 +3220,10 @@
       const inpUnits = document.getElementById('inpUnits');
 
       const presets = {
-        blush: { cost: 5.5, ship: 1.8, pack: 0.7, margin: 45, units: 35 },
-        gloss: { cost: 3.5, ship: 1.1, pack: 0.5, margin: 48, units: 50 },
-        palette: { cost: 9.0, ship: 3.2, pack: 1.0, margin: 42, units: 20 },
-        combo: { cost: 14.5, ship: 3.8, pack: 1.5, margin: 40, units: 25 }
+        blush: { cost: 5.06, ship: 1.8, pack: 0.6, margin: 40, units: 35 },
+        gloss: { cost: 4.89, ship: 1.5, pack: 0.6, margin: 40, units: 45 },
+        palette: { cost: 10.02, ship: 2.3, pack: 0.6, margin: 40, units: 20 },
+        combo: { cost: 11.02, ship: 2.6, pack: 0.6, margin: 40, units: 25 }
       };
 
       function fmtUSD(v) {
